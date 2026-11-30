@@ -6208,4 +6208,22 @@ export const records = [
     aiNotes: "精準比對限公開名稱與兩種公開帳號字串（含 @ 變體）。街頭實戰幫是本筆適用的直接推廣服務，不當人物別名；不延伸至 Skool 平台、學員、貼文提及者或其他同名者。截圖中的貼文反駁女性只看金錢，未把該說法或貼文中的任何主張當成避雷事由；不推定違法、騷擾、課程成效或未確認的自然人身分。",
     lastReviewed: "2026-11-27",
   }),
+  record({
+    id: "thatishowyoulearn-public-coach-personal-20261130",
+    name: "開口說英文",
+    aliases: ["ThatIsHowYouLearn", "Zorien Peck"],
+    identifiers: ["@thatishowyoulearn"],
+    country: "",
+    categories: ["教育／人物"],
+    avoidReasons: ["使用者指定個人避開"],
+    confidence: "medium",
+    status: "personal",
+    summary: "使用者指定個人避開「開口說英文」（ThatIsHowYouLearn）的公開教練帳號及其直接連結的 Taiwan English Speakers 口說人社群，未另述具體理由。使用者提供的 Threads 截圖自介寫有「全台唯一能讓你雅思20天提升兩級的口說教練」；這是截圖所示的帳號自述，不是經查證的成效、保證或詐騙認定。公開招生頁介紹英文口說，並寫明不適合想拿證書或學考試技巧的人，不將該社群當作雅思服務。",
+    sources: [
+      source("英文口說社群－Skool 公開招生頁", "https://www.skool.com/tw-speaker/about", "查核日 2026-11-30", "使用者提供的 Threads 截圖自介直接連到此頁。招生頁署名 Zorien Peck，介紹英文口說，並列出不適合想拿證書或學考試技巧的人；不佐證截圖中的雅思宣稱。"),
+      source("Zorien Peck－Skool 公開個人頁", "https://www.skool.com/@zorien-peck-7341", "查核日 2026-11-30", "由招生頁署名連入；個人頁顯示 Zorien Peck 並列其為該社群的擁有者。只確認本人公開經營署名及社群角色，不證明法定姓名。"),
+    ],
+    aiNotes: "僅以公開帳號名稱、中英文公開名稱及本人英文署名識別；社群名稱只說明範圍，不作搜尋鍵。只收該教練帳號及直接連結的社群，不納其他課程、學員、平台或合作方。Threads 原頁未取到，宣稱只按使用者私有截圖記錄，不推定成效、費用或違法。",
+    lastReviewed: "2026-11-30",
+  }),
 ];
