@@ -18,6 +18,30 @@
 import { splitRecord } from "../split-record.mjs";
 
 export const records = [
+  record({
+    id: "lion-power-custom-apparel-personal-20261202",
+    name: "萊恩客製化服飾",
+    aliases: [],
+    identifiers: [],
+    country: "",
+    categories: ["服飾生活"],
+    avoidReasons: ["使用者指定個人避買"],
+    confidence: "medium",
+    status: "personal",
+    summary:
+      "使用者指定個人避買，範圍僅限截圖中商家聊天室標頭顯示的「萊恩客製化服飾」這家客製服飾店。使用者未提供具體事由；不延伸到發文者、留言者、客戶、其他印製商或同名品牌。",
+    sources: [
+      source(
+        "使用者提供的截圖：內嵌商家聊天室標頭",
+        "",
+        "",
+        "內嵌聊天室標頭顯示「萊恩客製化服飾」及帶有 LION POWER 字樣的獅頭圖樣。英文字樣僅供辨識，不認定為登記名或別名。未取得可核對的公開原頁；外層貼文、內嵌對話及下方留言不是可核對的完整原始對話。原圖私存，不附公開連結。",
+      ),
+    ],
+    aiNotes:
+      "信心等級僅指依截圖辨識商家顯示名稱，不代表已核實營業登記或個別發言。本卡只記錄個人避買選擇，不認定侵權、販售、營利、責任或帳號發言。唯一查詢鍵為中文全名，不收社群帳號。",
+    lastReviewed: "2026-12-02",
+  }),
   ...((group) => {
     const caveat = "使用者指定暫時個人避開；公司創辦人歷史關係、原告訴訟主張與影片指控須分層，不代表品牌被認定資助犯罪、人口販運、協助逃亡或妨礙司法。保留原複查期限，未查新進展。";
     return splitRecord(group, [
