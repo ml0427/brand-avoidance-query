@@ -1,5 +1,11 @@
 # AI_NOTES — brand-avoidance-query
 
+## 2026-12-02｜吳家鳳梨：只用店名查詢的個人避買（本地，未發布）
+
+- 依使用者指定，新增 `wu-family-pineapple-personal-20261202`（`personal / low`），理由僅「使用者指定個人避買」。範圍僅限截圖中 Facebook 搜尋預覽顯示的花蓮瑞穗同名商家。唯一查詢鍵是「吳家鳳梨」；未收別名或識別碼，不把帳號、地名、泛稱或其他對象作鍵。
+- 原頁正文未取得；只採截圖可見名稱及地區作最低限度辨識，不附連結、不認定經營者或任何關係，不歸責留言、不推定具體動機或違法。原圖不公開、不複製入 repo；主控已核原圖 SHA-256 `8db115c7ca7bba2dc768636a839fbd0168eba0f6d1d58e08ab38ad7e4abfedc0`。
+- 只改本筆記及 `data/records/food-beverage-restaurants.mjs`；本機驗收及原始輸出見私有 `tasks/wu-family-pineapple-20261202/writer/report.json` 及同層附檔。本輪不暫存、不提交、不推送、不部署、不查 Pages。
+
 ## 2026-11-30｜開口說英文：公開教練帳號與直接連結社群（本地，未發布）
 
 - 持續避雷對話先收到純圖（Discord `1576822641870774437`，依 AGENTS 第 36 行可作個人收錄），後收到明示「避雷」（`1576822645650096191`）；使用者未另述具體理由。只新增 `thatishowyoulearn-public-coach-personal-20261130`（`personal / medium`），範圍限公開教練帳號及直接連結的社群；不納其他課程、學員、平台或合作方。只索引開口說英文、ThatIsHowYouLearn、@thatishowyoulearn 和 Zorien Peck，社群名稱只寫於紀錄摘要。

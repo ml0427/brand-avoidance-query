@@ -19,6 +19,29 @@ import { splitRecord } from "../split-record.mjs";
 
 export const records = [
   record({
+    id: "wu-family-pineapple-personal-20261202",
+    name: "吳家鳳梨",
+    aliases: [],
+    identifiers: [],
+    country: "",
+    categories: ["食品飲料"],
+    avoidReasons: ["使用者指定個人避買"],
+    confidence: "low",
+    status: "personal",
+    summary: "使用者指定個人避買。範圍僅限截圖中 Facebook 搜尋預覽顯示的花蓮瑞穗同名商家，不及於其他同名對象。",
+    sources: [
+      {
+        title: "使用者提供的截圖（文字註記）",
+        url: "",
+        date: "",
+        note: "僅以截圖中 Facebook 搜尋預覽顯示的名稱與地區辨識對象；未取得原頁正文。原圖不公開。"
+      }
+    ],
+    aiNotes: "此為個人避買選擇，不是對商家行為或法律責任的認定。查詢僅索引店名。",
+    lastReviewed: "2026-12-02"
+  }),
+
+  record({
     id: "milk-cafe-kaohsiung-planned-store-personal-20261030",
     name: "香港牛奶冰室（高雄籌備門市）",
     aliases: ["香港牛奶冰室高雄店", "牛奶冰室高雄店"],
