@@ -1,5 +1,12 @@
 # AI_NOTES — brand-avoidance-query
 
+## 2026-12-03｜MYCELL 品牌個人避買、HAHABABY 既有卡補官方配件來源（本地，未發布）
+
+- 使用者明示「品牌避雷」（Discord `1578039793668071557`，承接 `1578039623374872697`、`1578039764177915946`）。新增 `mycell-power-bank-brand-personal-20261203`（`personal / medium`），理由只有使用者指定品牌層級個人避買；唯一查詢鍵是 `MYCELL`，不索引帳號、別的品牌、公司、比較品、泛稱或猜測型號，也不和 HAHABABY 互列為鍵。
+- MYCELL 字樣可由黑色行動電源的影片縮圖辨識；產地質疑及缺少 NTC 僅是圖中發文及縮圖說法。未觀看影片，不推定同廠同型、NTC 有無或定值、其他溫度保護、機身或電芯產地、所有商品、安全、違法或檢驗結果。未以官網全文獨立核定持有者或品牌歸屬，不採搜尋摘要、未取正文或帶稅籍識別的連結。原圖私存、不複製入庫、不公開；SHA-256 依序為 `71937bdf0ff2d0e1d956381ae4637cb351c05c1b6d86e95ea94f3133ee965d39`、`cef6f33dd8e44db08e264093aabc7fb9e04d69d06205e2391b847e56028ae02d`。
+- `hahababy-bobomommy-china-made-giveaway-personal` 只在既有來源末尾附官方零件頁並在 `aiNotes` 補限定；主控與編輯者均以 `web.run open` 讀到官網零件說明第 310 行。「行動電源雙頭充電線」標示產地中國只適用於分售配件，未對位圖中拆解樣品，不代表行動電源本體、電芯、隨附線或全線商品。原摘要、舊來源與其順序、搜尋欄位、避雷理由及日期維持不變。
+- 只改本筆記、`data/records/tech-security-services.mjs` 與 `data/records/local-business-travel-personal.mjs`；本機驗收、正式 reader 及雜湊見私有 `tasks/mycell-hahababy-20261203/writer/report.json` 及同層附檔。本輪不暫存、不提交、不推送、不部署、不查 Pages。
+
 ## 2026-12-02｜萊恩客製化服飾：只用店名查詢的個人避買（本地，未發布）
 
 - 承接持續避雷對話的純圖（Discord `1577604803872297021`），僅新增 `lion-power-custom-apparel-personal-20261202`（`personal / medium`）；理由只有「使用者指定個人避買」，未另述具體事由。只收內嵌聊天室標頭顯示的這家客製服飾店；不延伸至發文者、留言者、客戶、其他印製商或同名品牌。唯一查詢鍵是「萊恩客製化服飾」，不收帳號、別名或識別碼。

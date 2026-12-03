@@ -19,6 +19,28 @@ import { splitRecord } from "../split-record.mjs";
 
 export const records = [
   record({
+    id: "mycell-power-bank-brand-personal-20261203",
+    name: "MYCELL",
+    aliases: [],
+    identifiers: [],
+    country: "",
+    categories: ["科技／通訊／消費電子"],
+    avoidReasons: ["使用者指定品牌層級個人避買"],
+    confidence: "medium",
+    status: "personal",
+    summary: "使用者指定將 MYCELL 品牌列為個人避買，不限於圖中的單一商品。此為個人選擇，不是對產品產地、安全或合法性的認定。",
+    sources: [
+      source(
+        "使用者提供的兩張社群貼文截圖",
+        "",
+        "核對截圖 2026-12-03",
+        "截圖中影片縮圖的黑色行動電源外殼可見 MYCELL 字樣。圖中發文者質疑拆解樣品的產地標示，影片縮圖並稱缺少 NTC；僅記畫面可見的說法，未觀看影片，未獨立核實主張。"
+      ),
+    ],
+    aiNotes: "medium 指截圖中品牌字樣的辨識信心，不是對發文主張的信心。不能從外觀相似推定同廠或同型，也不能由截圖確認 NTC 有無或定值、是否另有溫度保護、機身或電芯產地、檢驗結果、違法或全線產品狀況。範圍僅限使用者指定的 MYCELL 品牌，不含發文者、比較品或其他品牌；僅以品牌名稱作查詢鍵。",
+    lastReviewed: "2026-12-03",
+  }),
+  record({
     "id": "agcc-ai-compute-disclosure-personal-20261128",
     "name": "Agencia Comercial Spirits Ltd",
     "aliases": [],
