@@ -1,7 +1,7 @@
 import { Buffer } from "node:buffer";
 
 import { mergeCleanupMetadata, normalizeCategories } from "./record-helpers.mjs";
-import { broadCategoryOverrides, recordCleanups } from "./record-overrides.mjs";
+import { classifyRecord } from "./classify-record.mjs";
 import { riskRecords } from "./records/index.mjs";
 
 const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
@@ -32,13 +32,16 @@ function uniqueStrings(values) {
 
 export function compileRecords({
   records = riskRecords,
-  cleanups = recordCleanups,
-  categoryOverrides = broadCategoryOverrides,
+  cleanups = new Map(),
+  categoryOverrides = new Map(),
 } = {}) {
   if (!Array.isArray(records)) {
     throw new TypeError("records must be an array");
   }
   assertRecordIds(records);
+  if (records === riskRecords && (cleanups.size || categoryOverrides.size)) {
+    throw new Error("Production overrides are forbidden; edit the owning source record");
+  }
 
   const compiled = records.map((item) => {
     const cleanup = cleanups.get(item.id);
@@ -70,7 +73,21 @@ export function compileRecords({
   });
 
   // Detach nested source/override values and omit undefined helper properties.
-  const plainRecords = JSON.parse(JSON.stringify(compiled));
+  const plainRecords = JSON.parse(JSON.stringify(compiled.map((item) => {
+    if (item.memberCategories) throw new Error(`Unconsumed member categories: ${item.id}`);
+    const result = item.name ? classifyRecord(item) : { ...item };
+    // Keep display spellings and complete handles; only identical strings are redundant.
+    const used = new Set([item.name]);
+    for (const field of ["aliases", "identifiers"]) {
+      if (!Array.isArray(item[field])) continue;
+      result[field] = item[field].filter((value) => {
+        if (used.has(value)) return false;
+        used.add(value);
+        return true;
+      });
+    }
+    return result;
+  })));
   assertRecordIds(plainRecords);
   return plainRecords.sort((left, right) => Buffer.compare(Buffer.from(left.id, "utf8"), Buffer.from(right.id, "utf8")));
 }

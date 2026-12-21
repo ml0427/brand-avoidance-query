@@ -23,6 +23,10 @@
         "identifiers": { "$ref": "#/$defs/strings" },
         "country": { "type": "string" },
         "categories": { "$ref": "#/$defs/strings" },
+        "primaryCategory": { "type": "string", "minLength": 1 },
+        "tags": { "$ref": "#/$defs/uniqueStrings" },
+        "relations": { "$ref": "#/$defs/uniqueStrings" },
+        "eventTitle": { "type": "string", "minLength": 1 },
         "avoidReasons": { "$ref": "#/$defs/strings" },
         "confidence": { "enum": ["low", "medium", "high"] },
         "status": { "enum": ["personal", "watchlist", "confirmed"] },
@@ -47,6 +51,7 @@
       },
       "additionalProperties": false
     },
-    "strings": { "type": "array", "items": { "type": "string" } }
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "uniqueStrings": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
   }
 }

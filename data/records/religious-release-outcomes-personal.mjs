@@ -3,14 +3,15 @@ import { record, source } from "../record-helpers.mjs";
 export const records = [
   record({
     id: "guanyinshan-life-release-outcomes-unverified-personal-20260817",
-    name: "觀音山保育放流方案：逐場存活成效未公開",
+    name: "觀音山保育放流方案",
+    relations: ["123.fishingharbor.tw 為漁業署放流資料查核平台，不是方案自有網域。"],
     aliases: [
       "觀音山 保育放流",
       "觀音山 愛護海洋保育放流",
     ],
-    identifiers: ["liferelease.gys.org.tw", "123.fishingharbor.tw"],
+    identifiers: ["liferelease.gys.org.tw"],
     country: "台灣",
-    categories: ["宗教／公益團體"],
+    categories: ["公益倡議", "保育放流"],
     avoidReasons: [
       "使用者個人避雷",
       "逐場放流後存活率、死亡數及長期追蹤資料未公開",

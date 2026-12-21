@@ -47,7 +47,7 @@ export const records = [
     aliases: ["香港牛奶冰室高雄店", "牛奶冰室高雄店"],
     identifiers: [],
     country: "",
-    categories: ["餐飲旅遊"],
+    categories: ["餐飲", "茶餐廳"],
     avoidReasons: ["使用者因供餐方式與原料透明疑慮，選擇圖中高雄籌備門市個人避開"],
     confidence: "low",
     status: "personal",
@@ -137,9 +137,7 @@ export const records = [
     ],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "飲料店"],
     "avoidReasons": [
       "使用者依中國品牌背景與來源透明度考量選擇個人避開"
     ],
@@ -184,9 +182,7 @@ export const records = [
     ],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "燒肉"],
     "avoidReasons": [
       "使用者依餐點異物與處理態度疑慮選擇個人避開"
     ],
@@ -232,9 +228,7 @@ export const records = [
     ],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -271,9 +265,7 @@ export const records = [
     "aliases": [],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -313,9 +305,7 @@ export const records = [
     ],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -355,9 +345,7 @@ export const records = [
     ],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -398,9 +386,7 @@ export const records = [
     ],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -442,9 +428,7 @@ export const records = [
     ],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -490,9 +474,7 @@ export const records = [
     ],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -529,9 +511,7 @@ export const records = [
     "aliases": [],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -568,9 +548,7 @@ export const records = [
     "aliases": [],
     "identifiers": [],
     "country": "",
-    "categories": [
-      "餐飲旅遊"
-    ],
+    "categories": ["餐飲", "日式料理"],
     "avoidReasons": [
       "使用者依第三方圖卡第1級名單選擇全品牌個人避開",
       "第三方圖卡將本品牌列入使用中國產蔬菜第1級"
@@ -787,7 +765,7 @@ export const records = [
     ],
     identifiers: ["wanthotpot.com"],
     country: "中國",
-    categories: ["餐飲／生活服務", "火鍋／連鎖餐廳"],
+    categories: ["餐飲", "火鍋／連鎖餐廳"],
     avoidReasons: [
       "使用者個人全品牌避開",
       "中國上海成立與主要展店背景",
@@ -864,7 +842,7 @@ export const records = [
     aliases: ["雞湯大叔火鍋店"],
     identifiers: [],
     country: "台灣",
-    categories: ["餐飲／生活服務", "火鍋／連鎖餐廳"],
+    categories: ["餐飲", "火鍋／連鎖餐廳"],
     avoidReasons: [
       "使用者個人全品牌避開",
       "與阿爾法餐飲集團之品牌營運關係",
@@ -889,7 +867,7 @@ export const records = [
     aliases: ["TORI SAN", "TORi SAN"],
     identifiers: [],
     country: "台灣",
-    categories: ["餐飲／生活服務", "拉麵／連鎖餐廳"],
+    categories: ["餐飲", "拉麵／連鎖餐廳"],
     avoidReasons: ["使用者個人全品牌避開", "與阿爾法餐飲集團之品牌營運關係"],
     confidence: "high",
     status: "personal",
@@ -911,7 +889,7 @@ export const records = [
     aliases: ["麵屋一灯", "MENYA ITTO", "Menya Itto"],
     identifiers: [],
     country: "日本",
-    categories: ["餐飲／生活服務", "拉麵／連鎖餐廳"],
+    categories: ["餐飲", "拉麵／連鎖餐廳"],
     avoidReasons: ["使用者個人全品牌避開", "阿爾法餐飲營運及全球專屬授權關係"],
     confidence: "high",
     status: "personal",
@@ -933,7 +911,7 @@ export const records = [
     aliases: ["賴山嶼麻辣燙"],
     identifiers: [],
     country: "台灣",
-    categories: ["餐飲／生活服務", "麻辣燙／連鎖餐廳"],
+    categories: ["餐飲", "麻辣燙／連鎖餐廳"],
     avoidReasons: ["使用者個人全品牌避開", "阿爾法餐飲打造及營運品牌"],
     confidence: "high",
     status: "personal",
@@ -958,7 +936,7 @@ export const records = [
     ],
     identifiers: [],
     country: "台灣",
-    categories: ["餐飲／生活服務", "日式料理／壽司"],
+    categories: ["餐飲", "日式料理／壽司"],
     avoidReasons: [
       "使用者個人避開（限雲林麥寮這家具名店家）",
       "使用者不接受畫面所示業主對消費者的公開回覆態度",
@@ -1014,7 +992,7 @@ export const records = [
     ],
     identifiers: ["mummu___87", "台南市東區裕農路87號"],
     country: "台灣",
-    categories: ["餐飲／生活服務", "日式料理／生魚片／壽司"],
+    categories: ["餐飲", "日式料理／生魚片／壽司"],
     avoidReasons: [
       "使用者個人避開（限台南市東區裕農路87號公開對應據點）",
       "Threads 發文者主張曾在店內看到其認為發霉的砧板與醋飯桶",
@@ -1064,12 +1042,11 @@ export const records = [
     id: "taibaoye-taichung-unspecified-branch-food-claim-personal-20260913",
     name: "泰飽爺 台中",
     aliases: [
-      "泰飽爺 台中",
       "泰飽爺台中",
     ],
     identifiers: [],
     country: "台灣",
-    categories: ["餐飲／生活服務", "泰式料理／外送餐廳"],
+    categories: ["餐飲", "泰式料理／外送餐廳"],
     avoidReasons: [
       "使用者個人避開（限截圖具名的泰飽爺台中店家，具體分店未確認）",
       "Threads 發文者單方主張外送餐點疑似有蟲",
@@ -1120,7 +1097,7 @@ export const records = [
     ],
     identifiers: ["高雄市左營區立文路96號"],
     country: "台灣",
-    categories: ["餐飲／生活服務", "政治價值／個人選擇"],
+    categories: ["餐飲", "政治價值／個人選擇"],
     avoidReasons: [
       "使用者個人避開（限左營立文路本店）",
       "使用者不接受同一貼文並列弘記店面照與立法委員賴瑞隆署名賀榜",
@@ -1172,7 +1149,7 @@ export const records = [
     ],
     identifiers: ["AChenggoose", "acheng.com.tw"],
     country: "",
-    categories: ["餐飲／生活服務", "政治／統戰／公眾人物"],
+    categories: ["餐飲", "台式小吃"],
     avoidReasons: [
       "使用者個人避開",
       "土城總店經營體系官方管道發布／承認帶有同胞、兩岸三地、歸於故土等用語的香港文宣",
@@ -1291,7 +1268,7 @@ export const records = [
     ],
     identifiers: [],
     country: "台灣",
-    categories: ["餐飲／生活服務", "日式咖哩餐廳"],
+    categories: ["餐飲", "日式咖哩餐廳"],
     avoidReasons: [
       "使用者個人避開",
       "使用者截圖顯示業主以嘲諷性字句回應一星評論",
@@ -1366,7 +1343,7 @@ export const records = [
   }),
   record({
     id: "white-rabbit-candy-china-brand-historical-formaldehyde-melamine-personal-20260901",
-    name: "大白兔／White Rabbit（使用者全品牌避雷）",
+    name: "大白兔／White Rabbit",
     aliases: [
       "大白兔",
       "大白兔奶糖",
@@ -1501,12 +1478,11 @@ export const records = [
     name: "蛋白盒子健康低卡餐盒",
     aliases: [
       "蛋白盒子",
-      "蛋白盒子健康低卡餐盒",
       "蛋白盒子健康餐盒",
     ],
     identifiers: [],
     country: "台灣",
-    categories: ["餐飲／生活服務", "食品／飲料／農水產"],
+    categories: ["餐飲", "餐盒"],
     avoidReasons: [
       "使用者個人避買",
       "品牌回覆截圖自述使用中國進口青花菜",
@@ -1598,7 +1574,7 @@ export const records = [
     ],
     identifiers: [],
     country: "台灣",
-    categories: ["餐飲／生活服務", "食品／飲料／農水產"],
+    categories: ["餐飲"],
     avoidReasons: [
       "使用者個人避開",
       "自稱前員工的社群截圖提出店內衛生與食材處理指控",
@@ -1902,7 +1878,7 @@ export const records = [
     ],
     identifiers: ["sweetandfreshdrinks.com"],
     country: "台灣",
-    categories: ["食品飲料"],
+    categories: ["餐飲", "飲料店"],
     avoidReasons: [
       "使用者個人避開",
       "使用者提供社群截圖線索",
@@ -1945,6 +1921,7 @@ export const records = [
   record({
     id: "cocoment-delgarden-china-brand-personal-20260823",
     name: "COCOMOMENT／佳果源",
+    relations: ["佳果源官網列上海佳果源食品科技有限公司（Shanghai Jacco Juice Beverage Co., Ltd.）；瓶身列 Shanghai Delgarden Beverage Co., Ltd. 為經銷方。公司名稱僅作品牌關聯，非產地認定。"],
     aliases: [
       "COCOMOMENT",
       "Cocomoment",
@@ -1952,12 +1929,7 @@ export const records = [
       "佳果源 COCOMOMENT",
       "佳果源 cocoment",
     ],
-    identifiers: [
-      "delgarden.com.cn",
-      "上海佳果源食品科技有限公司",
-      "Shanghai Delgarden Beverage Co., Ltd.",
-      "Shanghai Jacco Juice Beverage Co., Ltd.",
-    ],
+    identifiers: ["delgarden.com.cn"],
     country: "中國品牌／本次標籤產品原產地泰國",
     categories: ["食品／飲料／農水產"],
     avoidReasons: [
@@ -2002,7 +1974,7 @@ export const records = [
       ),
     ],
     aiNotes:
-      "此筆是 source-backed / user-directed whole-brand personal food record。可說 COCOMOMENT 與佳果源／上海佳果源食品科技有限公司品牌體系有直接公開橋接，使用者依『中國品牌食品直接避買』的既定原則指定全品牌避買。必須同時保留 SKU 原產地界線：使用者截圖中的 COCOMOMENT 100%椰子水標示原產地泰國，不能稱該瓶中國製；中國品牌／公司關聯與實際製造國是不同層次。截圖發文者所稱『假椰子水／糖分爭議』未獨立查證，不可寫成已證實的產品成分、違法或食安問題。searchable fields 僅保留 COCOMOMENT、佳果源的精確組合／大小寫變體、官方網域與可驗證公司名稱；不要把椰子水、100%、泰國、中國、中資、進口、京東、上海、假椰子水、糖、購達行銷、Threads、發文帳號或其他理由／平台／品類泛稱作 standalone alias／identifier。",
+      "此筆是 source-backed / user-directed whole-brand personal food record。可說 COCOMOMENT 與佳果源／上海佳果源食品科技有限公司品牌體系有直接公開橋接，使用者依『中國品牌食品直接避買』的既定原則指定全品牌避買。必須同時保留 SKU 原產地界線：使用者截圖中的 COCOMOMENT 100%椰子水標示原產地泰國，不能稱該瓶中國製；中國品牌／公司關聯與實際製造國是不同層次。截圖發文者所稱『假椰子水／糖分爭議』未獨立查證，不可寫成已證實的產品成分、違法或食安問題。searchable fields 僅保留 COCOMOMENT、佳果源的精確組合／大小寫變體、官方網域；不要把椰子水、100%、泰國、中國、中資、進口、京東、上海、假椰子水、糖、購達行銷、Threads、發文帳號或其他理由／平台／品類泛稱作 standalone alias／identifier。",
     lastReviewed: "2026-08-23",
   }),
   record({
@@ -2014,7 +1986,7 @@ export const records = [
       "紅螞蟻海鮮碳烤安平店",
       "紅螞蟻海鮮碳烤 安平",
     ],
-    identifiers: ["地址：臺南市安平區安平路60號"],
+    identifiers: ["臺南市安平區安平路60號"],
     country: "台灣",
     categories: ["餐飲", "海鮮／燒烤"],
     avoidReasons: [
@@ -2054,16 +2026,7 @@ export const records = [
   record({
     id: "chishang-farmers-association-spinach-egg-rice-soup-china-ingredient-personal-20260821",
     name: "池上鄉農會 湯泡飯－菠菜芙蓉",
-    aliases: [
-      "池上鄉農會 湯泡飯-菠菜芙蓉",
-      "池上鄉農會 湯泡飯 菠菜芙蓉",
-      "台東縣池上鄉農會 湯泡飯-菠菜芙蓉",
-      "台東縣池上鄉農會 湯泡飯 菠菜芙蓉",
-      "池上農會 湯泡飯-菠菜芙蓉",
-      "池上農會 菠菜芙蓉湯泡飯",
-      "湯泡飯-菠菜芙蓉",
-      "湯泡飯 菠菜芙蓉",
-    ],
+    aliases: ["池上鄉農會 湯泡飯-菠菜芙蓉", "池上鄉農會 湯泡飯 菠菜芙蓉", "台東縣池上鄉農會 湯泡飯-菠菜芙蓉", "台東縣池上鄉農會 湯泡飯 菠菜芙蓉", "池上農會 湯泡飯-菠菜芙蓉", "池上農會 菠菜芙蓉湯泡飯"],
     identifiers: [],
     country: "台灣終產品／湯塊包產地含中國",
     categories: ["食品／飲料／農水產"],
@@ -2088,15 +2051,13 @@ export const records = [
     id: "ours-cafe-kaohsiung-instagram-profile-personal-20260818",
     name: "奧爾司咖啡",
     aliases: [
-      "奧爾司咖啡",
       "奧爾司咖啡 Ours Café",
       "奧爾司咖啡 Ours Cafe",
-      "ourscafe.kaohsiung",
     ],
     identifiers: [
-      "Instagram：ourscafe.kaohsiung",
-      "Facebook：facebook.com/OursCafe62",
-      "地址：高雄市新興區中東街62號",
+      "ourscafe.kaohsiung",
+      "facebook.com/OursCafe62",
+      "高雄市新興區中東街62號",
     ],
     country: "台灣",
     categories: ["餐飲", "咖啡／甜點"],
@@ -2124,7 +2085,7 @@ export const records = [
   record({
     id: "loveme-land-simplified-language-screenshot-personal-20260807",
     name: "Love ME 樂米樂園",
-    aliases: ["樂米樂園", "Love ME 樂米樂園", "Love ME Land", "樂米樂園 Love ME"],
+    aliases: ["樂米樂園", "Love ME Land", "樂米樂園 Love ME"],
     country: "",
     categories: ["娛樂／休閒", "親子樂園"],
     avoidReasons: [
@@ -2199,7 +2160,7 @@ export const records = [
     name: "大王韓式烤鰻魚／대왕 장어구이",
     aliases: ["大王韓式烤鰻魚", "大王韓式烤鰻魚 대왕 장어구이", "대왕 장어구이", "대왕장어구이"],
     country: "",
-    categories: ["餐飲／生活服務", "韓式餐廳／烤鰻魚"],
+    categories: ["餐飲", "韓式餐廳／烤鰻魚"],
     avoidReasons: [
       "使用者個人避買",
       "使用者指出使用簡體字招牌／文字",
@@ -2224,7 +2185,7 @@ export const records = [
   record({
     id: "xiangshuai-cake-sponsored-video-screenshot-whole-brand-personal-20260803",
     name: "香帥蛋糕",
-    aliases: ["香帥蛋糕", "香帅蛋糕"],
+    aliases: ["香帅蛋糕"],
     country: "",
     categories: ["食品／飲料／農水產", "糕點／蛋糕"],
     avoidReasons: [
@@ -2283,15 +2244,16 @@ export const records = [
   }),
   record({
     id: "yolu-jamei-fresh-orange-juice-china-pulp-personal",
-    name: "鮮榨柳橙汁／悠旅生活／佳美食品",
-    aliases: ["鮮榨柳橙汁", "悠旅生活事業股份有限公司", "佳美食品工業股份有限公司"],
+    name: "鮮榨柳橙汁 300mL（悠旅生活委託／佳美食品製造）",
+    relations: ["瓶身標示悠旅生活事業股份有限公司委託、佳美食品工業股份有限公司製造；僅辨識此瓶，不推定品牌、通路或兩公司其他商品。"],
+    aliases: ["悠旅生活 鮮榨柳橙汁 300mL", "佳美食品 鮮榨柳橙汁 300mL"],
     country: "",
     categories: ["食品／飲料／農水產"],
     avoidReasons: ["使用者個人避買", "柳橙果肉標示中國原產", "實體產品標籤"],
     confidence: "high",
     status: "personal",
     summary:
-      "使用者提供的實體瓶身標籤清楚顯示：品名為『鮮榨柳橙汁』，成分為柳橙原汁（台灣）及柳橙果肉（中國），內容量300毫升；產品由悠旅生活事業股份有限公司委託、佳美食品工業股份有限公司製造。依使用者對中國製食品／中國原料的採買偏好，本筆將此品項及標示中的委託／製造公司列為查詢辨識。照片未拍到正面品牌，本筆不據此認定所屬通路或品牌，也不擴張成兩家公司所有商品皆使用中國原料、存在食安問題、違法或主管機關裁罰。",
+      "使用者提供的實體瓶身標籤清楚顯示：品名為『鮮榨柳橙汁』，成分為柳橙原汁（台灣）及柳橙果肉（中國），內容量300毫升；產品由悠旅生活事業股份有限公司委託、佳美食品工業股份有限公司製造。依使用者對中國製食品／中國原料的採買偏好，本筆僅收錄此品項，委託及製造公司用於限定範圍。照片未拍到正面品牌，本筆不據此認定所屬通路或品牌，也不擴張成兩家公司所有商品皆使用中國原料、存在食安問題、違法或主管機關裁罰。",
     sources: [
       source(
         "使用者提供實體標籤照片 - 鮮榨柳橙汁",
@@ -2301,13 +2263,13 @@ export const records = [
       ),
     ],
     aiNotes:
-      "此筆是 physical-label user-directed personal SKU record。可說標籤明確標示中國柳橙果肉、台灣柳橙原汁，以及悠旅生活委託／佳美食品製造；不可僅據此照片寫成星巴克品項、兩家公司全產品線皆含中國原料、中國製成品、食安不合格、違法或官方裁罰。searchable fields 只保留品名與兩個公司全名；不要把柳橙汁、果汁、柳橙果肉、中國、中國製、台灣製、飲料、委託、製造等泛稱／原因詞作 alias 或 identifier。",
+      "此筆是 physical-label user-directed personal SKU record。可說標籤明確標示中國柳橙果肉、台灣柳橙原汁，以及悠旅生活委託／佳美食品製造；不可僅據此照片寫成星巴克品項、兩家公司全產品線皆含中國原料、中國製成品、食安不合格、違法或官方裁罰。搜尋鍵只保留含委製方與容量的限定品名；不要把柳橙汁、果汁、柳橙果肉、中國、中國製、台灣製、飲料、委託、製造等泛稱／原因詞作 alias 或 identifier。",
     lastReviewed: "2026-07-30",
   }),
   record({
     id: "xiaomei-red-bean-jelly-icebar-origin-unanswered-personal-20260807",
-    name: "小美紅豆粉粿冰棒（紅豆來源未獲明確回覆）",
-    aliases: ["小美紅豆粉粿冰棒", "小美 紅豆粉粿冰棒", "小美紅豆粉粿"],
+    name: "小美紅豆粉粿冰棒",
+    aliases: ["小美 紅豆粉粿冰棒", "小美紅豆粉粿"],
     country: "",
     categories: ["食品飲料", "冰品", "紅豆產品"],
     avoidReasons: [
@@ -2339,9 +2301,8 @@ export const records = [
   }),
   record({
     id: "aizhiwei-wandan-red-bean-water-phone-response-personal-20260807",
-    name: "愛之味愛健萬丹紅紅豆水（電話補充來源）",
+    name: "愛之味愛健萬丹紅紅豆水",
     aliases: [
-      "愛之味愛健萬丹紅紅豆水",
       "愛健萬丹紅紅豆水",
       "愛之味 萬丹紅豆水",
       "愛之味萬丹紅豆水",
@@ -2422,8 +2383,8 @@ export const records = [
   })),
   record({
     id: "chimei-red-bean-pastry-origin-unclear-screenshot-personal-20260807",
-    name: "奇美紅豆酥餅（原料紅豆來源未明）",
-    aliases: ["奇美紅豆酥餅", "奇美 紅豆酥餅"],
+    name: "奇美紅豆酥餅",
+    aliases: ["奇美 紅豆酥餅"],
     country: "",
     categories: ["食品飲料", "糕點／酥餅", "紅豆產品"],
     avoidReasons: [
@@ -2545,7 +2506,24 @@ export const records = [
       "諾旺生醫",
       "太陽星",
     ],
-    categories: ["食品", "飲料", "米果", "零食", "生醫／清潔關聯品牌"],
+    categories: [],
+    memberCategories: [
+      [["食品飲料", "食品集團"], ["旺旺／中國旺旺控股"]],
+      [["食品飲料"], ["旺仔", "貝比瑪瑪", "旺旺食技研", "邦德食品"]],
+      [["公司／品牌", "消費品牌"], ["旺仔俱樂部", "無聊派", "Got Rice", "帕樂德", "匠派", "爆利旺", "旺事平安", "旺事發財", "Fix XBody", "WANTPOWER", "太陽星"]],
+      [["通路零售"], ["旺仔旺鋪"]],
+      [["食品飲料", "米果", "零食"], ["旺旺仙貝", "福旺仙貝", "旺旺雪餅", "旺仔米餅", "旺仔有機米餅", "旺旺厚燒", "米小餅", "米CHEESE", "瑞花米果", "米豆米果", "燒米屋", "金旺米果"]],
+      [["食品飲料", "飲料"], ["旺仔牛奶", "旺旺香蕉牛奶", "旺旺O泡果奶", "旺旺果粒多"]],
+      [["食品飲料", "糖果"], ["旺仔牛奶糖"]],
+      [["食品飲料", "零食"], ["旺仔小饅頭", "旺旺小小酥", "浪味仙", "旺旺黑白配", "挑豆", "雪里菓", "嚼代爽椒", "紫薯物語", "金薯物語", "紅麴物語", "青蔥物語", "波貝仙"]],
+      [["食品飲料", "麵食"], ["浪味炒麵"]],
+      [["食品飲料", "冰品"], ["旺旺碎冰冰"]],
+      [["食品飲料", "糕點"], ["野川蛋黃派"]],
+      [["食品飲料", "果凍"], ["Jelly蒟蒻凍"]],
+      [["食品飲料", "咖啡"], ["邦德咖啡"]],
+      [["清潔用品"], ["水神"]],
+      [["生醫"], ["諾旺生醫"]],
+    ],
     avoidReasons: ["中共政權關聯風險", "公開表態／補貼爭議", "同集團媒體親共爭議"],
     confidence: "high",
     status: "confirmed",
@@ -2559,7 +2537,7 @@ export const records = [
   ...((group) => {
     const caveat = "依使用者原定個人避開與旺中媒體關聯收錄；不把其他媒體的表態、內容、換照處分或法律責任套給本對象，也不代表每位員工相同立場。";
     return splitRecord(group, [
-      { name: "旺旺中時集團", aliases: ["旺中集團", "旺中", "Want Want China Times Group", "China Times Group"], identifiers: ["蔡衍明", "Want Want"], categories: ["App／數位服務"], summary: `既有 Freedom House、RSF 與陸委會來源記錄旺中集團的中國補貼／媒體影響、編輯干預指控與公開譴責脈絡；人物識別只指原媒體控制關係，不另作人物避雷。${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[3], group.sources[4]], aiNotes: caveat },
+      { name: "旺旺中時集團", aliases: ["旺中集團", "旺中", "Want Want China Times Group", "China Times Group"], identifiers: [], relations: ["蔡衍明及旺旺（Want Want）只作原紀錄的媒體控制關係背景，不據此另列個人或其他企業。"], summary: `既有 Freedom House、RSF 與陸委會來源記錄旺中集團的中國補貼／媒體影響、編輯干預指控與公開譴責脈絡；人物識別只指原媒體控制關係，不另作人物避雷。${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[3], group.sources[4]], aiNotes: caveat },
       ...[
         ["中國時報", ["China Times"], [], [0, 3, 5]],
         ["中時新聞網", [], ["chinatimes.com"], [0]],
@@ -2576,7 +2554,7 @@ export const records = [
         ["旺旺中時文化傳媒", [], [], [0]], ["美國中旺電視", [], [], [0]],
         ["樂時尚", [], [], [0]], ["快點TV", [], [], [0]], ["翻爆", [], [], [0]], ["旺傳媒", [], [], [0]],
       ].map(([name, aliases, identifiers, indexes]) => ({
-        name, aliases, identifiers, categories: ["App／數位服務"],
+        name, aliases, identifiers,
         avoidReasons: ["使用者指定旺中媒體／友鏈關聯個人避開"],
         summary: `原群組以旺旺官方媒體／友鏈或使用者圖卡列「${name}」。${name === "中天新聞台" ? "既有報導記錄 NCC 不予換照及法院撤銷原處分，兩者必須一併陳述，不延伸到中天全部內容。" : "不繼承中天新聞台換照事件。"}${caveat}`,
         sources: indexes.map((index) => group.sources[index]),
@@ -2628,7 +2606,14 @@ export const records = [
     ],
     identifiers: ["蔡衍明", "Want Want", "chinatimes.com", "ctitv.com.tw", "ctv.com.tw", "ctee.com.tw"],
     country: "台灣",
-    categories: ["政治／個人避開", "媒體／新聞／電視／網路平台"],
+    categories: [],
+    memberCategories: [
+      [["媒體娛樂"], ["旺旺中時集團", "時際創意傳媒", "旺旺中時文化傳媒", "樂時尚", "翻爆", "旺傳媒"]],
+      [["媒體娛樂", "新聞媒體"], ["中國時報", "中時新聞網", "中天電視", "中天新聞台", "中國電視／中視", "中視新聞", "工商時報", "工商時報網", "CTWANT", "旺報", "時報周刊", "美國中旺電視", "快點TV"]],
+      [["資訊服務"], ["時報資訊"]],
+      [["媒體娛樂", "演藝經紀"], ["伊林娛樂"]],
+      [["媒體娛樂", "出版"], ["商訊文化"]],
+    ],
     avoidReasons: ["使用者個人避開", "親中／親共媒體爭議", "中國補貼／中共影響疑慮", "NCC 中天新聞台換照爭議"],
     confidence: "high",
     status: "personal",
@@ -2647,8 +2632,9 @@ export const records = [
     id: "coco-fresh-tea",
     name: "CoCo都可 / CoCo Fresh Tea & Juice / 億可國際飲食",
     aliases: ["CoCo都可", "CoCo Fresh Tea & Juice", "都可茶飲", "都可", "億可國際飲食", "億可國際飲食股份有限公司", "OCOCO INTERNATIONAL CO., LTD.", "OCOCO Fresh Tea & Juice International"],
+    identifiers: ["coco-tea.com", "coco-tea.com.cn"],
     country: "台灣／中國大陸營運曝險",
-    categories: ["手搖飲", "飲料", "連鎖餐飲"],
+    categories: ["餐飲", "飲料店", "手搖飲", "飲料", "連鎖餐飲"],
     avoidReasons: ["中國市場政治表態／審查風險", "中國大陸營運曝險"],
     confidence: "medium",
     status: "watchlist",
@@ -2665,9 +2651,9 @@ export const records = [
   record({
     id: "wai-kee-cha-chaan-teng-china-anthem-screenshot-personal",
     name: "台北市維記茶餐廳",
-    aliases: ["維記茶餐廳", "台北市維記茶餐廳"],
+    aliases: ["維記茶餐廳"],
     country: "台灣",
-    categories: ["餐飲", "生活服務"],
+    categories: ["餐飲", "茶餐廳"],
     avoidReasons: ["使用者個人避開", "使用者提供社群截圖線索", "公開場合播放中國國歌相關不適感"],
     confidence: "low",
     status: "personal",
@@ -2688,9 +2674,9 @@ export const records = [
   record({
     id: "wuliangwu-fried-chicken-taiping-second-store-screenshot-personal",
     name: "伍兩五炸雞 太平二店",
-    aliases: ["伍兩五炸雞 太平二店", "伍兩五炸雞太平二店", "伍兩五炸雞-太平二店"],
+    aliases: ["伍兩五炸雞太平二店", "伍兩五炸雞-太平二店"],
     country: "台灣",
-    categories: ["餐飲", "生活服務"],
+    categories: ["餐飲", "炸雞"],
     avoidReasons: ["使用者個人避開", "使用者提供社群截圖線索", "餐飲備料衛生觀感疑慮"],
     confidence: "medium",
     status: "personal",
@@ -2825,7 +2811,13 @@ export const records = [
     ],
     identifiers: ["使用者提供清單:2026-06-30", "Dcard:231828853"],
     country: "台灣／跨國品牌混合清單",
-    categories: ["食品飲料"],
+    categories: [],
+    memberCategories: [
+      [["餐飲", "飲料店"], ["迷客夏", "一芳", "大苑子", "老虎堂", "貢茶", "丸作食茶", "日出茶太", "鹿角巷", "鮮茶道", "Tea's原味", "春陽茶事", "50嵐 北部", "50嵐 中部", "極品茶", "署茗職茶", "COMEBUY", "雙妃奶茶", "七里香", "十盛", "麻六茶", "天仁茗茶", "可不可熟成紅茶", "翰林茶館", "喫茶小舖"]],
+      [["餐飲", "咖啡"], ["丹堤咖啡", "星巴克"]],
+      [["餐飲", "咖啡", "烘焙"], ["85度C"]],
+      [["餐飲", "甜品"], ["鮮芋仙"]],
+    ],
     avoidReasons: ["使用者個人避開", "手搖飲／咖啡品牌政治表述爭議", "味全／林鳳營或其他消費爭議清單"],
     confidence: "medium",
     status: "personal",
@@ -2847,10 +2839,10 @@ export const records = [
   record({
     id: "butanchu-tainan-changrong-unification-personal",
     name: "豚人拉麵 長榮店 / butanchu_tainan",
-    aliases: ["豚人拉麵", "豚人拉麵 長榮店", "butanchu_tainan", "Butanchu Tainan"],
-    identifiers: ["地址：台南市東區長榮路二段159號", "Threads/Instagram 帳號：butanchu_tainan"],
+    aliases: ["豚人拉麵", "豚人拉麵 長榮店", "Butanchu Tainan"],
+    identifiers: ["台南市東區長榮路二段159號", "butanchu_tainan"],
     country: "台灣",
-    categories: ["餐飲／生活服務", "政治／個人避開"],
+    categories: ["餐飲", "拉麵"],
     avoidReasons: ["使用者個人避開", "使用者提供支持統一線索", "社群貼文線索"],
     confidence: "medium",
     status: "personal",
@@ -2867,10 +2859,10 @@ export const records = [
   record({
     id: "baotien2001-chuantian-handcut-ice-cream-screenshot-personal",
     name: "川田 手切冰淇淋",
-    aliases: ["川田手切冰淇淋", "baotien2001"],
-    identifiers: ["公開帳號：baotien2001"],
+    aliases: ["川田手切冰淇淋"],
+    identifiers: ["baotien2001"],
     country: "未查核",
-    categories: ["餐飲／生活服務", "政治／個人避開"],
+    categories: ["餐飲", "冰品"],
     avoidReasons: ["使用者個人避開", "使用者提供社群截圖線索", "公開帳號回覆之粗俗政治性文字"],
     confidence: "low",
     status: "personal",
@@ -2897,7 +2889,7 @@ export const records = [
       ),
     ],
     aiNotes:
-      "此筆是 screenshot-only / user-directed personal record。可說使用者提供截圖可見帳號 baotien2001 的公開回覆含對特定政黨的粗俗政治性文字，因此指定將川田 手切冰淇淋列入個人避開；回覆與留言脈絡未由原貼文獨立讀回。Threads 與 Instagram 公開帳號頁只用於帳號—店名自我呈現的核對，不足以確認帳號實際經營者、店主、法人或地址。不可推定政治身分、正式政策、食安、法律責任或全體人員立場，也不要逐字重錄粗俗文字。searchable fields 僅保留店名、其無空格寫法、baotien2001 與中性完整值『公開帳號：baotien2001』；不要把香港、政黨、政治、粗俗回覆、一萬元、留言者、Threads、Instagram、餐車、冰淇淋等來源／理由／平台／泛稱作額外 standalone alias 或 identifier。",
+      "此筆是 screenshot-only / user-directed personal record。可說使用者提供截圖可見帳號 baotien2001 的公開回覆含對特定政黨的粗俗政治性文字，因此指定將川田 手切冰淇淋列入個人避開；回覆與留言脈絡未由原貼文獨立讀回。Threads 與 Instagram 公開帳號頁只用於帳號—店名自我呈現的核對，不足以確認帳號實際經營者、店主、法人或地址。不可推定政治身分、正式政策、食安、法律責任或全體人員立場，也不要逐字重錄粗俗文字。searchable fields 僅保留店名、其無空格寫法、baotien2001；不要把香港、政黨、政治、粗俗回覆、一萬元、留言者、Threads、Instagram、餐車、冰淇淋等來源／理由／平台／泛稱作額外 standalone alias 或 identifier。",
     lastReviewed: "2026-07-18",
   }),
   ...((group) => splitRecord(group, [
@@ -2910,7 +2902,7 @@ export const records = [
     {
       name: "纖享樂 梨在身邊 冰糖燉梨", country: "中國",
       aliases: ["纖享樂梨在身邊", "纖享樂 梨在身邊", "纖享樂 燉梨罐頭", "纖享樂 冰糖燉梨", "織享樂 梨在身邊", "梨在身邊", "梨在身邊 冰糖燉梨"],
-      identifiers: ["條碼：4711595602307"], sources: [group.sources[0]],
+      identifiers: ["4711595602307"], sources: [group.sources[0]],
       avoidReasons: ["使用者個人避買", "本SKU原產地中國標示"],
       summary: "使用者原提供的本款標籤可讀原產地中國、條碼4711595602307及國內負責廠商榮品居國際股份有限公司，依政策個人避買。僅本標籤商品，不把產地或條碼移給其他品項，不作食安、違法、禁售或中資定論。",
       aiNotes: "本款有標籤產地，其他同品牌品項則是政策避買；未核新批次。OCR織享樂只作導回，非正式名稱。",
@@ -2964,7 +2956,7 @@ export const records = [
       "榮品居國際股份有限公司",
       "榮品居國際",
     ],
-    identifiers: ["條碼：4711595602307", "國內負責廠商：榮品居國際股份有限公司"],
+    identifiers: ["4711595602307", "國內負責廠商：榮品居國際股份有限公司"],
     country: "中國／台灣通路可見",
     categories: ["食品／飲料／農水產"],
     avoidReasons: ["使用者個人避買", "中國原產食品", "同品牌／同進口商食品先行避開"],
@@ -2982,6 +2974,7 @@ export const records = [
   record({
     id: "familymart-plant-based-life-frozen-spinach-china-origin-personal",
     name: "FamilyMart／全家 植覺生活 冷凍菠菜",
+    relations: ["背標列上洛貿易企業有限公司為國內負責廠商，僅限此款冷凍菠菜。"],
     aliases: [
       "FamilyMart 植覺生活 冷凍菠菜",
       "全家 植覺生活 冷凍菠菜",
@@ -2990,7 +2983,7 @@ export const records = [
       "FamilyMart Frozen Spinach",
       "植覺生活 Frozen Spinach",
     ],
-    identifiers: ["國內負責廠商：上洛貿易企業有限公司"],
+    identifiers: [],
     country: "中國／台灣通路可見",
     categories: ["食品／飲料／農水產"],
     avoidReasons: ["使用者個人避買", "中國原產食品", "全家便利商店商品標籤原產地中國"],
@@ -3002,21 +2995,15 @@ export const records = [
       source("使用者提供 - FamilyMart／植覺生活冷凍菠菜商品標籤照片", "", "2026-07-12", "正面標籤可讀到 FamilyMart、植覺生活、冷凍菠菜、Frozen Spinach、有效日期 2028.05.28；背面標籤可讀到品名冷凍菠菜、成分菠菜、淨重 150g、原產地中國、保存期限 24 個月、冷凍保存條件與負責廠商上洛貿易企業有限公司。電話與地址僅見於標籤，不作本紀錄 searchable fields。"),
     ],
     aiNotes:
-      "此筆是 product-specific / SKU-level personal record。可說這款 FamilyMart／全家 植覺生活冷凍菠菜標籤顯示原產地中國，因此依使用者偏好列個人避買。不可說全家所有商品、植覺生活全系列、上洛貿易全部商品都有問題，或推論食安、安全、違法、禁售、國資或中共控制。searchable fields 限定 FamilyMart／全家 + 植覺生活 + 冷凍菠菜等具體產品名稱與負責廠商；不要把冷凍菠菜、菠菜、Frozen Spinach、中國、中國原產、食品、冷凍蔬菜、FamilyMart、全家、植覺生活、電話或地址作 standalone alias / identifier。",
+      "此筆是 product-specific / SKU-level personal record。可說這款 FamilyMart／全家 植覺生活冷凍菠菜標籤顯示原產地中國，因此依使用者偏好列個人避買。不可說全家所有商品、植覺生活全系列、上洛貿易全部商品都有問題，或推論食安、安全、違法、禁售、國資或中共控制。searchable fields 限定 FamilyMart／全家 + 植覺生活 + 冷凍菠菜等具體產品名稱；不要把冷凍菠菜、菠菜、Frozen Spinach、中國、中國原產、食品、冷凍蔬菜、FamilyMart、全家、植覺生活、電話或地址作 standalone alias / identifier。",
     lastReviewed: "2026-07-12",
   }),
   record({
     id: "natural-material-guanmiao-shaved-noodles-origin-label-doubt-personal",
-    name: "自然素材 關廟刀削麵／恩澤企業社",
-    aliases: [
-      "自然素材 關廟刀削麵",
-      "自然素材關廟刀削麵",
-      "自然素材 刀削麵",
-      "自然素材刀削麵",
-      "自然素材 Shaved Noodles",
-      "恩澤企業社",
-    ],
-    identifiers: ["條碼：4714221814075"],
+    name: "自然素材 關廟刀削麵",
+    relations: ["背標列恩澤企業社為負責企業社，只限此款刀削麵。"],
+    aliases: ["自然素材關廟刀削麵", "自然素材 刀削麵", "自然素材刀削麵", "自然素材 Shaved Noodles"],
+    identifiers: ["4714221814075"],
     country: "包裝標示台灣",
     categories: ["食品／飲料／農水產"],
     avoidReasons: ["使用者個人避買", "包裝標示可信度疑慮", "使用者提供稅務入口網截圖線索"],
@@ -3039,36 +3026,15 @@ export const records = [
       ),
     ],
     aiNotes:
-      "此筆是 user-directed / product-specific personal record。可說使用者提供包裝與稅務入口網截圖，包裝雖標示保證台灣製造／原產地台灣，但使用者因包裝背景視覺與批發類登記營業項目而不信任，指定個人避買。不可說已證明中國製、假標、仿冒、違法、逃稅、食安問題、政府裁罰或恩澤企業社所有商品都有問題。searchable fields 限自然素材 + 關廟刀削麵／刀削麵、恩澤企業社與條碼；不要把台灣製造、保證台灣製造、台灣島產、台灣、中國製、中國、簡體字、批發、糖果餅乾批發、食品批發、未分類其他食品批發、刀削麵、刀削面、Shaved Noodles、關廟麵、關廟、財政部稅務入口網、統編、統一編號、負責人姓名、完整地址、電話或 QR 作 standalone alias / identifier。",
+      "此筆是 user-directed / product-specific personal record。可說使用者提供包裝與稅務入口網截圖，包裝雖標示保證台灣製造／原產地台灣，但使用者因包裝背景視覺與批發類登記營業項目而不信任，指定個人避買。不可說已證明中國製、假標、仿冒、違法、逃稅、食安問題、政府裁罰或恩澤企業社所有商品都有問題。searchable fields 限自然素材 + 關廟刀削麵／刀削麵與條碼；不要把台灣製造、保證台灣製造、台灣島產、台灣、中國製、中國、簡體字、批發、糖果餅乾批發、食品批發、未分類其他食品批發、刀削麵、刀削面、Shaved Noodles、關廟麵、關廟、財政部稅務入口網、統編、統一編號、負責人姓名、完整地址、電話或 QR 作 standalone alias / identifier。",
     lastReviewed: "2026-07-12",
   }),
   record({
     id: "uni-president-yuanzhiwei-apple-juice-china-origin-personal",
     name: "統一 園之味 100%果汁 蘋果汁",
-    aliases: [
-      "統一企業 園之味",
-      "統一企業 園之味 100%果汁",
-      "統一企業 園之味 蘋果汁",
-      "統一園之味",
-      "統一園之味100%果汁",
-      "統一園之味蘋果汁",
-      "統一 園之味",
-      "統一 園之味 100%果汁",
-      "統一 園之味 蘋果汁",
-      "統一蘋果汁",
-      "統一 49元 蘋果汁",
-      "園之味",
-      "園之味100%果汁",
-      "園之味 100%果汁",
-      "園之味 蘋果汁",
-      "園之味100%果汁蘋果汁",
-      "統一企業股份有限公司",
-      "統一企業(股)公司",
-      "Uni-President",
-      "uni-president.com.tw",
-      "pecos.com.tw",
-    ],
-    identifiers: ["條碼：4710088473141", "製造地點：統一企業楊梅廠"],
+    relations: ["瓶身列統一企業股份有限公司及製造地點統一企業楊梅廠，只適用此品項，不擴及全公司。"],
+    aliases: ["統一企業 園之味", "統一企業 園之味 100%果汁", "統一企業 園之味 蘋果汁", "統一園之味", "統一園之味100%果汁", "統一園之味蘋果汁", "統一 園之味", "統一 園之味 100%果汁", "統一 園之味 蘋果汁", "統一蘋果汁", "園之味", "園之味100%果汁", "園之味 100%果汁", "園之味 蘋果汁", "園之味100%果汁蘋果汁"],
+    identifiers: ["4710088473141"],
     country: "中國／台灣製造地點標示",
     categories: ["食品／飲料／農水產"],
     avoidReasons: ["使用者個人避買", "中國原產食品", "統一企業商品標籤原產地中國"],
@@ -3080,7 +3046,7 @@ export const records = [
       source("使用者提供 - 統一園之味100%果汁蘋果汁商品標籤照片", "", "2026-07-06", "社群截圖中瓶身標籤可讀到品名『園之味100%果汁 蘋果汁』、原料含蘋果濃縮汁、內容量約 400 毫升、原產地中國、公司統一企業股份有限公司、製造地點楊梅廠、條碼約 4710088473141；貼文文字只作線索，正式依瓶身標籤。"),
     ],
     aiNotes:
-      "此筆是 product-specific personal record。可說『這款統一園之味蘋果汁標籤顯示原產地中國，因此依使用者偏好列個人避買』；不可說『統一企業全部產品都有問題』或『統一企業是中資／國資／中共控制』。查詢應使用統一企業、園之味、統一蘋果汁或條碼；僅保留在 summary/source note 作佐證，不作 searchable identifier。",
+      "此筆是 product-specific personal record。可說『這款統一園之味蘋果汁標籤顯示原產地中國，因此依使用者偏好列個人避買』；不可說『統一企業全部產品都有問題』或『統一企業是中資／國資／中共控制』。查詢應使用園之味、統一蘋果汁或條碼；公司及廠名僅作佐證，不作 searchable identifier。",
     lastReviewed: "2026-07-06",
   }),
   ...((group) => {
@@ -3088,7 +3054,7 @@ export const records = [
     return splitRecord(group, [
       { name: "微熱山丘／SunnyHills", aliases: ["微熱山丘", "微熱山丘 SunnyHills", "微热山丘", "SunnyHills", "Sunny Hills", "寶田股份有限公司", "宝田股份有限公司", "SUNNY HILLS DELIGHTS INC.", "サニーヒルズ", "山丘芭娜娜", "蜜豐糖脆蛋糕", "蜜丰糖脆蛋糕", "柚香蘋果", "微熱山丘柚香蘋果", "全球果實計畫", "全球果實計劃", "SunnyHills World Project"], summary: "本筆只指微熱山丘及原主品牌商品／企劃；既有報導記錄中國市場中國台灣與中國內地專供版標示爭議，品牌說明為中國經銷商重貼且產品台灣生產。不外推延伸品牌各自表態、國資或違法。", sources: [group.sources[0], group.sources[1], group.sources[2], group.sources[4], group.sources[7], group.sources[8]], aiNotes: caveat },
       { name: "Smille 微笑蜜樂", aliases: ["Smille", "微笑蜜樂", "SMILLE by SunnyHills", "蜜樂酥"], summary: `既有中央社報導橋接 Smille 微笑蜜樂為微熱山丘旗下甜點品牌；蜜樂酥只按原產品線辨識。${caveat}`, sources: [group.sources[3], group.sources[7], group.sources[8]], avoidReasons: ["微熱山丘延伸品牌關聯觀察"], aiNotes: caveat },
-      { name: "FORBIDDEN 馥餅殿", aliases: ["FORBIDDEN", "馥餅殿", "FORBIDDEN D24榴槤蛋捲", "D24榴槤蛋捲", "SunnyHills D24 Durian Roll", "SunnyHills Musang King Roulade"], summary: `既有 iF Design 與新加坡官方集合頁支持 FORBIDDEN 榴槤甜點及 SunnyHills World Project 關聯；D24 與 Musang King 仍按原列名產品辨識，不當同一 SKU。${caveat}`, sources: [group.sources[5], group.sources[6], group.sources[7], group.sources[8]], avoidReasons: ["微熱山丘延伸品牌關聯觀察"], aiNotes: caveat },
+      { name: "FORBIDDEN 馥餅殿", aliases: ["FORBIDDEN", "馥餅殿", "FORBIDDEN D24榴槤蛋捲", "SunnyHills D24 Durian Roll", "SunnyHills Musang King Roulade"], summary: `既有 iF Design 與新加坡官方集合頁支持 FORBIDDEN 榴槤甜點及 SunnyHills World Project 關聯；D24 與 Musang King 仍按原列名產品辨識，不當同一 SKU。${caveat}`, sources: [group.sources[5], group.sources[6], group.sources[7], group.sources[8]], avoidReasons: ["微熱山丘延伸品牌關聯觀察"], aiNotes: caveat },
       { name: "微熱生活／SunnyHills Life", aliases: ["微熱生活", "SunnyHills Life", "SunnyHillsLife"], summary: `原群組列微熱生活為延伸品牌／入口，現有來源摘要未獨立對應此名稱，維持低信心關聯觀察。${caveat}`, sources: [group.sources[0], group.sources[7], group.sources[8]], avoidReasons: ["原群組列名延伸品牌待核"], aiNotes: "公司頁與標示爭議來源只作主品牌背景，不能當成微熱生活獨立品牌關係或標示行為已核證。" },
     ]);
   })(record({
@@ -3129,7 +3095,12 @@ export const records = [
       "サニーヒルズ",
     ],
     country: "台灣",
-    categories: ["食品", "糕點", "飲料", "伴手禮"],
+    categories: [],
+    memberCategories: [
+      [["食品飲料", "糕點", "伴手禮"], ["微熱山丘／SunnyHills"]],
+      [["食品飲料", "糕點"], ["Smille 微笑蜜樂", "FORBIDDEN 馥餅殿"]],
+      [["公司／品牌"], ["微熱生活／SunnyHills Life"]],
+    ],
     avoidReasons: ["中國市場標示／矮化爭議", "中國經銷／通路合規風險"],
     confidence: "low",
     status: "watchlist",
@@ -3151,7 +3122,7 @@ export const records = [
     id: "tsingtao-brewery",
     name: "青島啤酒 / Tsingtao Brewery",
     aliases: ["青島啤酒", "Tsingtao", "台灣青啤"],
-    categories: ["啤酒", "酒類飲料"],
+    categories: ["食品飲料", "啤酒", "酒類飲料"],
     avoidReasons: ["中共政權關聯風險", "國企／地方國資"],
     confidence: "high",
     status: "confirmed",
@@ -3164,8 +3135,8 @@ export const records = [
   record({
     id: "moutai",
     name: "貴州茅台",
-    aliases: ["貴州茅台", "茅台", "飛天茅台", "五星茅台", "茅台酒", "Moutai", "Kweichow Moutai"],
-    categories: ["白酒", "酒類飲料", "收藏酒"],
+    aliases: ["茅台", "飛天茅台", "五星茅台", "茅台酒", "Moutai", "Kweichow Moutai"],
+    categories: ["食品飲料", "白酒", "酒類飲料", "收藏酒"],
     avoidReasons: ["中共政權關聯風險", "國企／地方國資"],
     confidence: "high",
     status: "confirmed",
@@ -3178,8 +3149,8 @@ export const records = [
   record({
     id: "wuliangye",
     name: "五糧液",
-    aliases: ["五糧液", "Wu Liang Ye", "Wuliangye"],
-    categories: ["白酒", "酒類飲料", "收藏酒"],
+    aliases: ["Wu Liang Ye", "Wuliangye"],
+    categories: ["食品飲料", "白酒", "酒類飲料", "收藏酒"],
     avoidReasons: ["中共政權關聯風險", "國企／地方國資"],
     confidence: "high",
     status: "confirmed",
@@ -3199,7 +3170,13 @@ export const records = [
     id: "cofco",
     name: "中糧集團 / COFCO",
     aliases: ["COFCO", "中糧", "中糧集團", "中茶", "China Tea", "長城葡萄酒", "Greatwall Wine", "孔乙己"],
-    categories: ["食品", "茶葉", "酒類", "葡萄酒", "央企品牌"],
+    categories: [],
+    memberCategories: [
+      [["食品飲料", "食品集團"], ["中糧集團／COFCO"]],
+      [["食品飲料", "茶葉"], ["中茶／China Tea"]],
+      [["食品飲料", "酒類", "葡萄酒"], ["長城葡萄酒"]],
+      [["食品飲料", "酒類"], ["孔乙己"]],
+    ],
     avoidReasons: ["中共政權關聯風險", "國企／央企"],
     confidence: "medium",
     status: "watchlist",
@@ -3251,7 +3228,20 @@ export const records = [
       "百年土種蔘雞湯",
     ],
     country: "台灣",
-    categories: ["餐飲", "火鍋", "燒肉", "連鎖餐廳"],
+    categories: [],
+    memberCategories: [
+      [["餐飲", "餐飲集團"], ["築間餐飲集團"]],
+      [["餐飲", "火鍋"], ["築間幸福鍋物", "有之和牛", "芡芳石頭火鍋"]],
+      [["餐飲", "燒肉"], ["燒肉smile", "本格和牛", "築間燒肉本命", "朴庶韓國烤肉", "朴庶韓國銅盤烤肉"]],
+      [["餐飲", "酸菜魚"], ["築間酸菜魚"]],
+      [["餐飲", "韓式料理", "餐酒館"], ["紫木槿韓餐酒館"]],
+      [["餐飲", "牛肉麵"], ["麟徳殿牛肉麵"]],
+      [["餐飲", "港式點心"], ["喜辰港式點心茶餐廳"]],
+      [["餐飲", "韓式鍋物"], ["中央韓鍋酒舍"]],
+      [["餐飲", "台菜"], ["稻鎮經典台灣菜"]],
+      [["餐飲", "日式串燒"], ["横浜焼き鳥·達磨 千日前店"]],
+      [["餐飲", "韓式料理", "蔘雞湯"], ["百年土種蔘雞湯"]],
+    ],
     avoidReasons: ["使用者個人避開", "使用者指定政治立場避開", "築間餐飲集團旗下品牌"],
     confidence: "medium",
     status: "personal",
@@ -3267,12 +3257,12 @@ export const records = [
   })),
   record({
     id: "menzteler-olive-oil-100pure-mislabeling-adulteration-202607",
-    name: "蒙特樂橄欖油100%PURE 2L 混充標示不實案",
+    name: "蒙特樂橄欖油100%PURE 2L",
+    eventTitle: "混充標示不實案",
     aliases: [
       "蒙特樂橄欖油",
       "蒙特樂橄欖油100%PURE",
       "蒙特樂橄欖油 100% PURE",
-      "蒙特樂橄欖油100%PURE 2L",
       "蒙特樂 100% PURE 橄欖油",
       "Menzteler",
       "Menzteler Olive Oil",
@@ -3298,9 +3288,16 @@ export const records = [
     lastReviewed: "2026-07-15",
   }),
   ...((group) => {
-    const caveat = "僅 2026 年 7 月中聯油脂事件的流向／預防性下架警示，不等於本業者產品已逐一檢出、所有門市／商品有問題或應永久全品牌避買；保留原 temporaryUntil／reviewAfter，未查新結案資訊。";
+    const eventTitle = "2026 年 7 月中聯油脂事件";
+    const caveat = "2026-12-21 僅補核事件公告，限公告品項、流向與當時的下架措施。食藥署後續准許其中 19 批及相關產品重新上架；不代表各業者所有批次都不合格或均已解除管制。個別處置與後續進度仍待核，保留原警示期限，不擴為永久避買。";
+    const batches = source("食藥署：中聯油脂逐批評估結果", "https://www.mohw.gov.tw/cp-16-87219-1.html", "2026-07-21", "30 批中有 19 批及相關產品可重新上架。這是事件背景，不能代替個別業者的批次配對。");
+    const prosecution = source("臺中地檢署：中聯油品案偵結", "https://www.tcc.moj.gov.tw/295804/295830/657577/1429734/post", "2026-08-18", "檢方起訴中聯油脂、福壽實業、福懋油脂與泰山企業等，起訴不是定罪，不能移給其他下游業者。");
+    const storeCheck = source("臺中市政府：油品下架查核", "https://www.taichung.gov.tw/8868/8872/9962/3312580/", "2026-07-02", "市府確認全聯市政店、萬家福青海店等已下架公告問題油品。只限該次查核。");
+    const restart = source("臺中市政府：同意中聯驗證性生產", "https://www.taichung.gov.tw/3434515/post", "2026-12-18", "此次同意復工僅限驗證性生產，產出油品轉非食用，不是食用油上市許可。");
     return splitRecord(group, [
-      { name: "中聯油脂", aliases: ["中聯油"], summary: `既有官方公告記錄中聯油脂大豆油事件的超標品項、批號與流向；只限公告事件。${caveat}`, sources: group.sources.slice(0, 4), aiNotes: caveat },
+      { name: "中聯油脂", aliases: ["中聯油"], eventTitle, lastReviewed: "2026-12-21",
+        summary: `中聯油脂大豆油事件有特定批號超標。中檢已起訴，非定罪；12 月 18 日市府同意驗證性生產，不等於准許食用油上市。${caveat}`,
+        sources: [...group.sources.slice(0, 4), batches, prosecution, restart], aiNotes: caveat },
       ...[
         ["福壽實業", ["福壽花生風味精華調合油"], [0, 1, 2]],
         ["福懋油脂", [], [0, 1, 2]], ["泰山企業", [], [0, 3]],
@@ -3311,13 +3308,22 @@ export const records = [
         ["全聯", ["PX Mart"], [6]], ["萬家福", [], []],
         ["統一超食代", [], [7]], ["聯華食品", [], [7]], ["貴族世家", [], [7]], ["康達盛通", [], [7]],
         ["故宮晶華", [], [6]], ["六福開發", [], [6]], ["路易莎", [], [6]], ["胖老爹", [], [6]], ["遠百企業", [], [6]],
-      ].map(([name, aliases, indexes]) => ({
-        name, aliases,
-        avoidReasons: ["2026/7 中聯油脂事件限定下游／預防性下架警示"],
-        summary: `原群組列「${name}」作為本事件下游／受影響業者辨識。${indexes.length ? "只依分配到的既有官方公告或報導，不能把流向列名當作該業者檢驗不合格。" : "現有來源摘要未逐項列此名稱，未取得完整附件逐列對應，維持待核列名。"}${caveat}`,
-        sources: indexes.length ? indexes.map((index) => group.sources[index]) : [group.sources[0]],
-        aiNotes: `${caveat}統一超食代等僅搜尋摘要支持的名稱，不能升為完整正文已核。事件詞與合成的「事件產品」名稱不再當實體鍵。`,
-      })),
+      ].map(([name, aliases, indexes]) => {
+        const charged = ["福壽實業", "福懋油脂", "泰山企業"].includes(name);
+        const store = new Map([["全聯", "市政店"], ["萬家福", "青海店"]]).get(name);
+        const sources = indexes.length ? indexes.map((index) => group.sources[index]) : [group.sources[0]];
+        if (charged) sources.push(prosecution);
+        if (store) sources.push(storeCheck);
+        const update = charged ? "中檢已起訴該公司，不代表定罪。" :
+          store ? `臺中市府確認${name}${store}於該次查核已下架公告問題油品。` : "";
+        return {
+          name, aliases, eventTitle, lastReviewed: "2026-12-21",
+          avoidReasons: ["2026/7 中聯油脂事件限定下游／預防性下架警示"],
+          summary: `原群組列「${name}」作為本事件下游／受影響業者辨識。流向列名不等於該業者檢驗不合格。${update}${caveat}`,
+          sources: [...sources, batches],
+          aiNotes: `${caveat}統一超食代等僅搜尋摘要支持的名稱，不能升為完整正文已核。事件詞與合成的「事件產品」名稱不再當實體鍵。`,
+        };
+      }),
     ]);
   })(record({
     id: "chung-lian-oil-bap-downstream-alert-202607",
@@ -3366,12 +3372,23 @@ export const records = [
       "遠百企業",
     ],
     country: "台灣",
-    categories: ["食品飲料", "餐飲", "連鎖餐廳", "通路零售", "短期食安流向警示"],
+    categories: [],
+    memberCategories: [
+      [["食品飲料", "食用油", "短期食安流向警示"], ["中聯油脂", "福懋油脂"]],
+      [["食品飲料", "短期食安流向警示"], ["福壽實業", "泰山企業", "統一超食代", "聯華食品"]],
+      [["餐飲", "連鎖餐廳", "短期食安流向警示"], ["瓦城", "點點心", "時時香", "鬍鬚張", "爭鮮", "貳樓", "樂雅樂", "添好運", "貴族世家", "胖老爹"]],
+      [["通路零售", "短期食安流向警示"], ["好市多", "全聯", "萬家福", "遠百企業"]],
+      [["餐飲", "短期食安流向警示"], ["海霸王", "故宮晶華"]],
+      [["娛樂／休閒", "KTV", "短期食安流向警示"], ["好樂迪"]],
+      [["公司／品牌", "短期食安流向警示"], ["康達盛通"]],
+      [["旅宿／飯店", "短期食安流向警示"], ["六福開發"]],
+      [["餐飲", "咖啡", "短期食安流向警示"], ["路易莎"]],
+    ],
     avoidReasons: ["短期食安事件警示", "苯駢芘超標事件產品流向", "官方下游名單／預防性下架名單"],
     confidence: "medium",
     status: "watchlist",
     temporaryUntil: "2026-08-31",
-    temporaryAlertReason: "2026 年 7 月中聯油脂大豆事件產品苯駢芘超標事件仍在流向清查、預防性下架與回收階段；期滿後應依官方結案、上架原則與業者檢驗結果重新評估。",
+    temporaryAlertReason: "2026 年 7 月中聯油脂大豆油苯駢芘超標事件公告時處於流向清查、預防性下架與回收階段；期滿後應依官方結案、上架原則與業者檢驗結果重新評估。",
     reviewAfter: "2026-07-20",
     summary:
       "2026 年 7 月中聯油脂大豆事件產品苯駢芘（BaP）超標事件擴大清查。台中市政府 7/13 公布第4、第5批超標事件產品品項批號、第二層流向，並更新第三層以下受影響業者名單至累計111家；彰化縣衛生局 7/12 稱已完成76家轄內下游業者查核，要求相關業者辦理預防性下架。公開新聞引述官方名單指出，新增或受影響知名業者包含瓦城、點點心、時時香、鬍鬚張、爭鮮、好市多、海霸王、貳樓、樂雅樂、添好運等；台中第三批／第二批流向另有統一超食代、聯華食品、貴族世家、康達盛通、故宮晶華、六福開發、路易莎、胖老爹、遠百企業等。此筆是事件限定的短期食安流向警示，不代表上述品牌整體、所有門市或未涉案商品有永久食安問題。",
@@ -3393,7 +3410,7 @@ export const records = [
     id: "haidilao",
     name: "海底撈 / Haidilao",
     aliases: ["海底撈", "海底撈火鍋", "Haidilao"],
-    categories: ["餐飲", "火鍋", "連鎖餐廳"],
+    categories: ["餐飲旅遊", "餐飲", "火鍋", "連鎖餐廳"],
     avoidReasons: ["中共政權關聯風險", "黨組織／黨建關聯"],
     confidence: "medium",
     status: "watchlist",
@@ -3407,8 +3424,9 @@ export const records = [
     id: "xiaogu-jiejie-malaban",
     name: "小谷姐姐 / 小谷姊姊 / 天津小谷頓餐飲",
     aliases: ["小谷姐姐", "小谷姊姊", "天津小谷顿餐饮管理服务有限公司", "天津小谷頓餐飲管理服務有限公司", "双玉餐飲有限公司", "雙玉餐飲有限公司"],
+    identifiers: ["xiaogujiejie.com"],
     country: "中國",
-    categories: ["餐飲", "麻辣燙", "連鎖餐廳"],
+    categories: ["餐飲旅遊", "餐飲", "麻辣燙", "連鎖餐廳"],
     avoidReasons: ["中共政權關聯風險", "中國品牌／總部背景"],
     confidence: "medium",
     status: "watchlist",
@@ -3424,7 +3442,7 @@ export const records = [
     const caveat = "使用者指定製造端個人避買，不表示所有產品或批次已檢出甲醛。官方仍須釐清是否人為添加，不能判定故意添加、原因或刑責；不擴及其他農耕牌／風城同名字樣。";
     return splitRecord(group, [
       { name: "明好企業社", aliases: ["明好企業有限公司", "農耕牌"], summary: `既有官方公告記錄多品項、多批次檢出與改善處置；使用者據此選擇製造端產品個人避買。公告企業社／有限公司名稱不一致，僅作公告原文字樣，不推定正式法律關係。${caveat}`, sources: group.sources, aiNotes: caveat },
-      ...["農耕牌濁水炊粉", "風城香菇油蔥炊粉", "農耕牌新竹炊粉 200g"].map((name) => ({ name, aliases: group.aliases.filter((value) => value.startsWith(name)), summary: `原紀錄在明好製造端公告中列「${name}」及本筆保留的有效日期辨識。僅按既有列名批次與使用者個人範圍，不把公告總計四品項七效期反推成未列名品項。${caveat}`, sources: [group.sources[0], group.sources[2]], aiNotes: caveat })),
+      ...["農耕牌濁水炊粉", "風城香菇油蔥炊粉", "農耕牌新竹炊粉 200g"].map((name) => ({ name, aliases: group.aliases.filter((value) => value !== name && value.startsWith(name)), summary: `原紀錄在明好製造端公告中列「${name}」及本筆保留的有效日期辨識。僅按既有列名批次與使用者個人範圍，不把公告總計四品項七效期反推成未列名品項。${caveat}`, sources: [group.sources[0], group.sources[2]], aiNotes: caveat })),
     ]);
   })(record({
     id: "minghao-enterprise-rice-noodle-official-alert-202607",
@@ -3478,7 +3496,7 @@ export const records = [
     name: "南僑產品",
     aliases: ["南僑"],
     country: "",
-    categories: ["食品飲料", "服飾生活"],
+    categories: ["食品飲料", "生活用品"],
     avoidReasons: ["使用者個人避買"],
     confidence: "low",
     status: "personal",
@@ -3501,7 +3519,7 @@ export const records = [
     name: "卓家龍安食堂",
     aliases: [],
     country: "",
-    categories: ["餐飲／生活服務"],
+    categories: ["餐飲"],
     avoidReasons: ["使用者個人避買"],
     confidence: "low",
     status: "personal",
@@ -3520,13 +3538,17 @@ export const records = [
     lastReviewed: "2026-07-20",
   }),
   ...((group) => {
-    const caveat = "保留原短期警示及複查日期，不擴為品牌永久避買；原料是否中國進口尚未證實。250mL 同原料六批中的 2028/1/2、2028/2/22、2028/3/17 未逐品牌配對，不能猜配或一概寫成已檢出。";
+    const eventTitle = "2026 年源春製油廠苦茶油批次公告";
+    const caveat = "保留原短期警示及複查日期，不擴為品牌永久避買；回收結案及未逐批對應的效期仍待核。";
+    const ingredientCase = source("中央社：威加業務經理與供應商遭起訴", "https://www.cna.com.tw/news/asoc/202610020056.aspx", "2026-10-02", "據報北檢指威加委製涉及中國苦茶籽，並指庭茂、永豐餘受隱瞞。起訴不等於定罪，不據此確認任一瓶原料、推論通路知情或套用至國際機能。");
+    const originLimit = "2026-12-21 補核威加委製鏈的原料標示起訴報導，非判決或逐瓶產地證明。";
+    const lot = source("臺北市衛生局：第三波油品抽驗", "https://www.fda.gov.tw/tc/csmnewsContent.aspx?id=t634592&mid=267", "2026-08-07", "庭茂極品苦茶油有效日期 2028/2/22，苯駢芘 2.8 μg/kg 不符規定；正文未載容量，不逕認為本 250mL SKU。");
     return splitRecord(group, [
-      { name: "源春製油廠", aliases: ["源春製油廠苦茶油"], summary: `既有官方公告記錄源春代工／代料苦茶油事件、停工與庫存管制；只限本事件與原公告範圍。${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[2], group.sources[5]], aiNotes: caveat },
-      { name: "在地金花小菓苦茶油 250mL", aliases: group.aliases.filter((value) => value.includes("在地金花" ) || value === "永豐餘生技股份有限公司"), summary: `本 SKU 既有公告的 2028/5/25 批次檢出苯駢芘 2.9 μg/kg；公司名稱只作此產品責任鏈辨識，不擴永豐餘全部商品。${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[2]], aiNotes: caveat },
-      { name: "高仰三苦茶油 250mL", aliases: group.aliases.filter((value) => value.includes("高仰三") || value === "威加國際股份有限公司"), summary: `本 SKU 2028/6/15、2028/6/22 批次既有公告分別檢出 2.6、2.4 μg/kg；2028/5/25 是另則公告的出貨／流向，不據此宣稱同一檢驗結果。威加公司名只限此代工鏈。${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[3]], aiNotes: caveat },
-      { name: "庭茂苦茶油 250mL", aliases: group.aliases.filter((value) => value.includes("庭茂")), summary: `既有官方關係圖將庭茂本 SKU 列在同原料 250mL 產品組；現有摘要沒有將未知三個效期逐一對應庭茂，不猜測其特定檢出批次。${caveat}`, sources: [group.sources[0], group.sources[1]], aiNotes: caveat },
-      { name: "台灣苦茶油（國際機能）500mL", aliases: group.aliases.filter((value) => value.includes("國際機能") || value.includes("江醫師")), summary: `本 SKU 2027/12/25 批次既有公告檢出 2.6 μg/kg；2028/5/24 批次 599 瓶尚未出貨而列預防性下架／回收，不能把兩批都寫成已檢出。國際機能與江醫師名稱只限此產品委託／銷售鏈。${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[4]], aiNotes: caveat },
+      { eventTitle, name: "源春製油廠", aliases: ["源春製油廠苦茶油"], summary: `既有官方公告記錄源春代工／代料苦茶油事件、停工與庫存管制；只限本事件與原公告範圍。${originLimit}${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[2], group.sources[5], ingredientCase], lastReviewed: "2026-12-21", aiNotes: caveat },
+      { eventTitle, name: "在地金花小菓苦茶油 250mL", aliases: group.aliases.filter((value) => value !== "在地金花小菓苦茶油 250mL" && value.includes("在地金花")), relations: ["永豐餘生技股份有限公司僅為該品項責任鏈線索，不擴及其他商品。"], summary: `本 SKU 既有公告的 2028/5/25 批次檢出苯駢芘 2.9 μg/kg；公司名稱只作此產品責任鏈辨識，不擴永豐餘全部商品。${originLimit}${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[2], ingredientCase], lastReviewed: "2026-12-21", aiNotes: caveat },
+      { eventTitle, name: "高仰三苦茶油 250mL", aliases: group.aliases.filter((value) => value !== "高仰三苦茶油 250mL" && value.includes("高仰三")), relations: ["威加國際股份有限公司僅為該品項代工鏈線索，不擴及其他商品。"], summary: `本 SKU 2028/6/15、2028/6/22 批次既有公告分別檢出 2.6、2.4 μg/kg；2028/5/25 是另則公告的出貨／流向，不據此宣稱同一檢驗結果。威加公司名只限此代工鏈。${originLimit}${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[3], ingredientCase], lastReviewed: "2026-12-21", aiNotes: caveat },
+      { eventTitle, name: "庭茂苦茶油 250mL", aliases: group.aliases.filter((value) => value !== "庭茂苦茶油 250mL" && value.includes("庭茂")), summary: `既有官方關係圖將庭茂本 SKU 列在同原料 250mL 產品組；北市另公布庭茂極品苦茶油效期 2028/2/22 不合格，未列容量，與本 SKU 的對應仍待核。${originLimit}${caveat}`, sources: [group.sources[0], group.sources[1], lot, ingredientCase], lastReviewed: "2026-12-21", aiNotes: caveat },
+      { eventTitle, name: "台灣苦茶油（國際機能）500mL", aliases: group.aliases.filter((value) => value.includes("苦茶油") && (value.includes("國際機能") || value.includes("江醫師"))), relations: ["國際機能食品股份有限公司與江醫師僅作該品項的委託／銷售鏈說明。"], summary: `本 SKU 2027/12/25 批次既有公告檢出 2.6 μg/kg；2028/5/24 批次 599 瓶尚未出貨而列預防性下架／回收，不能把兩批都寫成已檢出。國際機能與江醫師名稱只限此產品委託／銷售鏈。此委製鏈原料來源仍待核。${caveat}`, sources: [group.sources[0], group.sources[1], group.sources[4]], aiNotes: caveat },
     ]);
   })(record({
     id: "yuan-chun-oem-camellia-oil-bap-temporary-alert-202608",
@@ -3619,13 +3641,14 @@ export const records = [
   record({
     id: "aconpure-organic-camellia-oil-250ml-china-seed-batch-26v224xw01-personal",
     name: "連淨 有機苦茶油 250mL（批號 26V224XW01）",
+    relations: ["原公告所涉此批產品由連淨綠色科技股份有限公司製造。"],
     aliases: [
       "連淨 有機苦茶油 250mL",
       "連淨有機苦茶油 250mL",
       "連淨有機苦茶油250ml",
       "連淨 有機苦茶油 250mL 批號26V224XW01",
     ],
-    identifiers: ["批號：26V224XW01", "製造商：連淨綠色科技股份有限公司"],
+    identifiers: ["26V224XW01"],
     country: "中國苦茶籽原料／特定回收批次",
     categories: ["食品／飲料／農水產", "食用油"],
     avoidReasons: ["使用者個人避買", "中國苦茶籽原料（限定批號）", "新北市官方下架回收批次"],
@@ -3654,13 +3677,14 @@ export const records = [
   record({
     id: "uni-organic-first-press-camellia-oil-250ml-china-seed-batch-26s624xw01-personal",
     name: "統一生機 初榨苦茶油 250mL（批號 26S624XW01）",
+    relations: ["原公告所涉此批統一生機苦茶油由連淨綠色科技股份有限公司製造。"],
     aliases: [
       "統一生機 初榨苦茶油 250mL",
       "統一生機初榨苦茶油 250mL",
       "統一生機初榨苦茶油250ml",
       "統一生機 初榨苦茶油 250mL 批號26S624XW01",
     ],
-    identifiers: ["批號：26S624XW01", "製造商：連淨綠色科技股份有限公司"],
+    identifiers: ["26S624XW01"],
     country: "中國苦茶籽原料／特定回收批次",
     categories: ["食品／飲料／農水產", "食用油"],
     avoidReasons: ["使用者個人避買", "中國苦茶籽原料（限定批號）", "新北市官方下架回收批次"],
@@ -3688,9 +3712,10 @@ export const records = [
   }),
   record({
     id: "aconpure-camellia-oil-product-line-china-seed-history-personal",
-    name: "連淨 苦茶油產品線（個人避買）",
+    name: "連淨 苦茶油產品線",
+    relations: ["原紀錄列連淨綠色科技股份有限公司為製造端，範圍限苦茶油產品線。"],
     aliases: ["連淨 苦茶油", "連淨苦茶油", "連淨綠色科技 苦茶油"],
-    identifiers: ["製造端：連淨綠色科技股份有限公司"],
+    identifiers: [],
     country: "中國苦茶籽原料（2026-07 官方具名批次）",
     categories: ["食品／飲料／農水產", "食用油"],
     avoidReasons: [
@@ -3724,7 +3749,7 @@ export const records = [
     const caveat = "使用者指定全品牌個人避買，不等於每款都已驗證中國製、食安不合格或違法；君樂寶不是三鹿改名，歷史持股不可當現況。";
     return splitRecord(group, [
       { name: "君樂寶／Junlebao", aliases: group.aliases.filter((value) => !/[悅悦][鮮鲜]活/u.test(value)), summary: `本筆只指君樂寶公司／主品牌。${caveat}`, sources: group.sources, aiNotes: caveat },
-      { name: "悅鮮活", aliases: group.aliases.filter((value) => /[悅悦][鮮鲜]活/u.test(value)), summary: `原群組將悅鮮活列為君樂寶鮮奶品牌，僅承接使用者原定個人避買範圍，不把母公司或三鹿歷史爭議歸成本產品已檢出問題。${caveat}`, sources: group.sources.filter((item) => /[悅悦][鮮鲜]活/u.test(item.title + item.note) || item.url === ""), aiNotes: caveat },
+      { name: "悅鮮活", aliases: group.aliases.filter((value) => value !== "悅鮮活" && /[悅悦][鮮鲜]活/u.test(value)), summary: `原群組將悅鮮活列為君樂寶鮮奶品牌，僅承接使用者原定個人避買範圍，不把母公司或三鹿歷史爭議歸成本產品已檢出問題。${caveat}`, sources: group.sources.filter((item) => /[悅悦][鮮鲜]活/u.test(item.title + item.note) || item.url === ""), aiNotes: caveat },
     ]);
   })(record({
     id: "junlebao-yuexianhuo-china-dairy-whole-brand-personal",
@@ -3793,7 +3818,7 @@ export const records = [
   })),
   record({
     id: "tiger-rice-noodles-china-origin-whole-brand-personal",
-    name: "虎牌／虎牌日進食品（使用者全品牌避雷）",
+    name: "虎牌／虎牌日進食品",
     aliases: [
       "虎牌",
       "虎牌米粉",
@@ -3826,7 +3851,7 @@ export const records = [
   }),
   record({
     id: "polywell-taiwan-origin-claim-china-label-whole-brand-personal",
-    name: "POLYWELL／寶利威爾（使用者全品牌避雷）",
+    name: "POLYWELL／寶利威爾",
     aliases: [
       "POLYWELL",
       "Polywell",
@@ -3893,7 +3918,7 @@ export const records = [
     aliases: ["鹿港肉羹王", "鹿港肉羹王 台中北屯區松義街"],
     identifiers: ["台中北屯區松義街"],
     country: "",
-    categories: ["餐飲／生活服務", "台式小吃"],
+    categories: ["餐飲", "台式小吃"],
     avoidReasons: [
       "使用者個人避買",
       "使用者指出餐盒印有『舌尖上的中國』字樣",
@@ -3908,7 +3933,7 @@ export const records = [
         "使用者提供實體餐盒照片 - 台中北屯區松義街鹿港肉羹王",
         "",
         "2026-08-12",
-        "照片可直接讀到盒蓋上的『舌尖上的中國』與『吃出自己的味道』文字，並可見黃色『肉燥』貼紙；照片未清楚顯示『鹿港肉羹王』店名。此來源只支持實體包裝可見文字與使用者指定的個人避雷範圍，不支撐店家名稱已由照片獨立確認、食品來源、食安、服務品質、違法或其他同名店家情況。證據檔：`evidence/user-submissions/2026-08-12-lugang-rougeng-wang-songyi-street.jpeg`；SHA-256：`e260b3a212a86a8bc997e88117730dc52bba411e374627137aa11e369e4f2e75`。",
+        "照片可直接讀到盒蓋上的『舌尖上的中國』與『吃出自己的味道』文字，並可見黃色『肉燥』貼紙；照片未清楚顯示『鹿港肉羹王』店名。此來源只支持實體包裝可見文字與使用者指定的個人避雷範圍，不支撐店家名稱已由照片獨立確認、食品來源、食安、服務品質、違法或其他同名店家情況。證據檔：`evidence/user-submissions/2026-08-12-lugang-meigeng-wang-songyi-street.jpeg`；SHA-256：`e260b3a212a86a8bc997e88117730dc52bba411e374627137aa11e369e4f2e75`。",
       ),
     ],
     aiNotes:
@@ -3928,7 +3953,7 @@ export const records = [
       "台南市安南區安和路一段60號",
     ],
     country: "",
-    categories: ["餐飲／生活服務", "政治價值／個人選擇"],
+    categories: ["餐飲", "政治價值／個人選擇"],
     avoidReasons: [
       "使用者個人避開（限台南安南區安和路店／官方頁面）",
       "使用者不接受店家公開發文『換龍介仙登場』並刊登合照",

@@ -6,7 +6,7 @@
 
 - 專案路徑：`D:/AI_workspace/brand-avoidance-query`
 - 來源紀錄：`data/records/*.mjs`
-- 唯一共用編譯入口：`data/compile-records.mjs` 的 `compileRecords()`；套用來源清理與 override、檢查重複 ID，依 ID 的 UTF-8 bytes 排序，不讀舊產物、不寫檔、不依賴當下時間。
+- 唯一共用編譯入口：`data/compile-records.mjs` 的 `compileRecords()`；去除同筆完全相同的字串、衍生主分類與標籤、檢查重複 ID，依 ID 的 UTF-8 bytes 排序，不讀舊產物、不寫檔、不依賴當下時間。正式資料禁止 override，請直接修改所屬來源。新檔須匯出 records 且在 data/records/index.mjs 匯入並展開一次。
 - 來源驗證：`npm run validate`；直接驗證同一份清理後編譯結果。
 - 靜態站建置與驗證：`npm run build`、`npm run validate:site`；產物僅在 `_site/`，不得手動維護或提交。
 - 公開資料契約：`docs/ai-reader-contract.md`；manifest → 分片索引 → 完整單筆 JSON／無 JS HTML。
@@ -46,6 +46,10 @@
 - 回報需說明收錄對象、範圍、狀態、證據邊界、驗證結果與提交狀態，並明確區分個人避雷決定與客觀確認事實。
 
 ## 入庫口徑
+
+- 先讀 `docs/record-authoring.md`。categories 描述本體，編譯產生 primaryCategory、tags。司法與政黨目錄只讀明確 categories，不由主類或其他紀錄推論。拆群成員分類不同時明列各自 categories 或組內 memberCategories，不沿用整組商品類別。
+- eventTitle（事件名）和 relations（附角色、來源、限制的文字陣列）不索引，拆群也不繼承。不確定的身分橋接只留線索。不得在查詢鍵塞關係人、案件進度或另一家公司。查到同名不同 ID 全列，分別判讀。
+- `npm run reviews` 依台北日期列待複查、歷史警示及缺獨立來源的紀錄（可指定 `npm run reviews -- YYYY-MM-DD`）。到期不等於違規或結案；僅實際核對新來源才更新相關紀錄的 lastReviewed，未解部分須指明，不以更新日期消除待核。
 
 - 這是個人避買／風險查詢資料庫，不是法律裁判或客觀封殺清單。
 - `personal` 表示使用者個人避開，`watchlist` 表示仍需追蹤脈絡或補充證據，`confirmed` 只表示來源支持所列的特定事實／關聯；均不等於法律定論或全品牌／全體關係人適用。`confidence` 與狀態分開判讀，不因狀態名稱省略來源與限制。

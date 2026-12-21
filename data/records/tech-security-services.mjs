@@ -411,7 +411,7 @@ export const records = [
     id: "huawei",
     name: "華為 / Huawei",
     aliases: ["Huawei", "HUAWEI", "華為", "Mate", "Pura", "nova", "MateBook", "HUAWEI WATCH", "HUAWEI Band", "FreeBuds", "MatePad", "AppGallery", "華為路由器"],
-    categories: ["手機", "平板", "筆電", "穿戴裝置", "耳機", "路由器", "網通設備", "消費電子"],
+    categories: ["科技／通訊資安", "手機", "平板", "筆電", "穿戴裝置", "耳機", "路由器", "網通設備", "消費電子"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "軍民融合風險", "資料安全風險"],
     confidence: "high",
     status: "confirmed",
@@ -627,7 +627,7 @@ export const records = [
     id: "tp-link",
     name: "TP-Link",
     aliases: ["TP-Link", "Archer", "Deco", "Tapo", "Omada", "VIGI", "Mercusys"],
-    categories: ["路由器", "Mesh Wi-Fi", "網路設備", "智慧家庭", "攝影機"],
+    categories: ["科技／通訊資安", "路由器", "Mesh Wi-Fi", "網路設備", "智慧家庭", "攝影機"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "軍民融合風險"],
     confidence: "high",
     status: "confirmed",
@@ -638,7 +638,6 @@ export const records = [
       "id": "tp-link",
       "name": "TP-Link",
       "aliases": [
-        "TP-Link",
         "Archer",
         "Deco",
         "Omada"
@@ -702,7 +701,7 @@ export const records = [
     id: "hikvision",
     name: "海康威視 / Hikvision",
     aliases: ["Hikvision", "海康威視", "HiLook", "Hik-Connect", "HiLookVision", "Turbo HD", "AcuSense", "ColorVu", "DarkFighter", "DeepinView"],
-    categories: ["監控攝影機", "NVR", "DVR", "AI 影像監控", "智慧安防"],
+    categories: ["科技／通訊資安", "監控攝影機", "NVR", "DVR", "AI 影像監控", "智慧安防"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險", "軍民融合風險"],
     confidence: "high",
     status: "confirmed",
@@ -748,8 +747,8 @@ export const records = [
   ...splitRecord(record({
     id: "dahua",
     name: "大華 / Dahua",
-    aliases: ["Dahua", "大華", "Imou", "DMSS", "SmartPSS", "WizSense", "WizMind", "TiOC", "HDCVI", "XVR", "NVR"],
-    categories: ["監控攝影機", "NVR", "DVR", "智慧安防", "家用攝影機"],
+    aliases: ["Dahua", "大華", "Imou", "DMSS", "SmartPSS", "WizSense", "WizMind", "TiOC", "HDCVI"],
+    categories: ["科技／通訊資安", "監控攝影機", "NVR", "DVR", "智慧安防", "家用攝影機"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險", "軍民融合風險"],
     confidence: "high",
     status: "confirmed",
@@ -767,9 +766,7 @@ export const records = [
         "WizSense",
         "WizMind",
         "TiOC",
-        "HDCVI",
-        "XVR",
-        "NVR"
+        "HDCVI"
       ],
       "identifiers": [],
       "summary": "Dahua 有 BIS Entity List、FCC Covered List 與 DoD 1260H 等官方來源，風險焦點在新疆高科技監控與國安。"
@@ -795,8 +792,8 @@ export const records = [
   record({
     id: "dji",
     name: "大疆 / DJI",
-    aliases: ["DJI", "大疆", "Mavic", "Mini", "Air", "Phantom", "Matrice", "Agras", "Osmo", "DJI Fly", "DJI Pilot", "DJI Terra", "DJI Dock", "ROMO"],
-    categories: ["無人機", "空拍機", "影像設備", "工業巡檢", "智慧家電"],
+    aliases: ["DJI", "大疆", "Mavic", "DJI Fly", "DJI Pilot", "DJI Terra", "DJI Dock", "ROMO", "DJI Mini", "DJI Air", "DJI Phantom", "DJI Matrice", "DJI Agras", "DJI Osmo"],
+    categories: ["科技／通訊資安", "無人機", "空拍機", "影像設備", "工業巡檢", "智慧家電"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "軍民融合風險", "人權監控風險"],
     confidence: "high",
     status: "confirmed",
@@ -811,7 +808,7 @@ export const records = [
     id: "sensetime",
     name: "商湯科技 / SenseTime",
     aliases: ["SenseTime", "商湯", "SenseFoundry", "SenseNebula", "SensePass", "SenseME", "SenseCore"],
-    categories: ["AI 視覺", "人臉辨識", "智慧城市", "監控分析"],
+    categories: ["科技／通訊資安", "AI 視覺", "人臉辨識", "智慧城市", "監控分析"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險", "軍民融合風險"],
     confidence: "high",
     status: "confirmed",
@@ -826,7 +823,7 @@ export const records = [
     id: "megvii-facepp",
     name: "曠視科技 / Megvii / Face++",
     aliases: ["Megvii", "曠視", "Face++", "FaceID", "Brain++", "MegEngine"],
-    categories: ["AI 視覺", "人臉辨識", "身分驗證", "智慧安防"],
+    categories: ["科技／通訊資安", "AI 視覺", "人臉辨識", "身分驗證", "智慧安防"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險"],
     confidence: "high",
     status: "confirmed",
@@ -839,8 +836,8 @@ export const records = [
   record({
     id: "iflytek",
     name: "科大訊飛 / iFlytek",
-    aliases: ["iFLYTEK", "科大訊飛", "訊飛", "Xfyun", "iFLYTEK Open Platform", "訊飛輸入法", "SparkDesk", "星火", "ASR", "TTS"],
-    categories: ["AI 語音", "聲紋辨識", "輸入法", "AI 服務", "公安科技"],
+    aliases: ["iFLYTEK", "科大訊飛", "訊飛", "Xfyun", "iFLYTEK Open Platform", "訊飛輸入法", "SparkDesk", "星火"],
+    categories: ["科技／通訊資安", "AI 語音", "聲紋辨識", "輸入法", "AI 服務", "公安科技"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險"],
     confidence: "high",
     status: "confirmed",
@@ -850,8 +847,8 @@ export const records = [
   record({
     id: "uniview",
     name: "宇視科技 / Uniview / UNV",
-    aliases: ["Uniview", "宇視", "UNV", "UNV Guard", "IP Camera", "PTZ Camera", "NVR"],
-    categories: ["監控攝影機", "影像監控", "智慧安防"],
+    aliases: ["Uniview", "宇視", "UNV", "UNV Guard"],
+    categories: ["科技／通訊資安", "監控攝影機", "影像監控", "智慧安防"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險"],
     confidence: "high",
     status: "confirmed",
@@ -864,7 +861,7 @@ export const records = [
     id: "cloudwalk",
     name: "雲從科技 / CloudWalk",
     aliases: ["CloudWalk", "雲從", "CloudWalk facial recognition", "CWOS"],
-    categories: ["AI 視覺", "人臉辨識", "智慧城市", "監控分析"],
+    categories: ["科技／通訊資安", "AI 視覺", "人臉辨識", "智慧城市", "監控分析"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險"],
     confidence: "high",
     status: "confirmed",
@@ -876,8 +873,8 @@ export const records = [
   record({
     id: "yitu",
     name: "依圖科技 / Yitu",
-    aliases: ["Yitu", "依圖", "Yitu facial recognition", "AI video analytics"],
-    categories: ["AI 視覺", "人臉辨識", "監控分析"],
+    aliases: ["Yitu", "依圖", "Yitu facial recognition"],
+    categories: ["科技／通訊資安", "AI 視覺", "人臉辨識", "監控分析"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險", "軍民融合風險"],
     confidence: "high",
     status: "confirmed",
@@ -956,8 +953,8 @@ export const records = [
   record({
     id: "meiya-pico-sdic-intelligence",
     name: "美亞柏科 / SDIC Intelligence",
-    aliases: ["Meiya Pico", "美亞柏科", "SDIC Intelligence", "國投智能", "mobile forensics", "digital forensics"],
-    categories: ["數位鑑識", "公安科技", "監控軟體"],
+    aliases: ["Meiya Pico", "美亞柏科", "SDIC Intelligence", "國投智能"],
+    categories: ["科技／通訊資安", "數位鑑識", "公安科技", "監控軟體"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "人權監控風險", "國企／央企"],
     confidence: "high",
     status: "confirmed",
@@ -972,7 +969,7 @@ export const records = [
     id: "autel-robotics",
     name: "道通智能 / Autel Robotics",
     aliases: ["Autel Robotics", "Autel", "道通", "Autel EVO", "Dragonfish", "Autel Sky"],
-    categories: ["無人機", "工業無人機", "公共安全 UAV"],
+    categories: ["科技／通訊資安", "無人機", "工業無人機", "公共安全 UAV"],
     avoidReasons: ["中共政權關聯風險", "制裁／國安風險", "軍民融合風險"],
     confidence: "high",
     status: "confirmed",
@@ -1369,6 +1366,9 @@ export const records = [
     ],
     country: "台灣／中國",
     categories: ["資安", "資訊服務", "數位服務"],
+    memberCategories: [
+      [["人物／公司治理"], ["李樺倫", "陳孟森", "洪清涯"]],
+    ],
     avoidReasons: [
       "使用者個人避開",
       "中共網軍關聯風險",
@@ -1404,7 +1404,7 @@ export const records = [
       "樂金智慧電視",
       "樂金電視",
     ],
-    categories: ["科技／通訊／消費電子", "監控／AI／資安"],
+    categories: ["家電", "智慧電視"],
     avoidReasons: [
       "使用者個人避開",
       "ACR 觀看資料與廣告追蹤",
@@ -1530,16 +1530,12 @@ export const records = [
     },
     {
       "name": "ToDesk",
+      "relations": ["ToDesk 官網及隱私政策列海南有趣科技有限公司，僅說明營運背景。"],
       "aliases": [
         "ToDesk Remote Desktop",
         "ToDesk远程控制"
       ],
-      "identifiers": [
-        "todesk.com",
-        "海南有趣科技有限公司",
-        "琼ICP备20000605号-1",
-        "琼B2-20190526"
-      ],
+      "identifiers": ["todesk.com", "琼ICP备20000605号-1", "琼B2-20190526"],
       "summary": "既有 ToDesk 官網與隱私政策列海南有趣科技有限公司及海南 ICP／增值電信許可，並稱中國境內收集和產生的個人信息存儲於中國境內；與 DeskIn 的品牌關聯由原官方 About 頁保留。此筆為遠端控制與中國法域資料風險觀察，不是制裁或已外洩認定。",
       "country": "中國",
       "avoidReasons": [

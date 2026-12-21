@@ -69,7 +69,9 @@ HTML 目錄不再沿用 JSON 的儲存分片，以 ASCII 樹狀縮排列出可�
 
 ## 來源與建置產物
 
-唯一紀錄來源為 `data/records/*.mjs`；共用 `data/compile-records.mjs` 的 `compileRecords()` 套用 cleanup、override、重複 ID 檢查與 ID 排序。來源驗證、builder 與測試使用同一份編譯結果，保留單筆全部欄位與內部陣列順序。
+唯一紀錄來源為 `data/records/*.mjs`；新模組在 `data/records/index.mjs` 登錄一次。共用 `compileRecords()` 做同筆查詢字面去重、分類、重複 ID 檢查及 ID 排序；正式資料不再套用覆寫表。主分類與標籤供整理，事件與關聯是背景，不是搜尋鍵。
+
+`npm run reviews` 列出台北當日的歷史警示、到期待核與缺獨立來源項目，不改寫紀錄。程式型 reader 每輪重新取得 manifest，對正式站預設快取已驗證的檔案；共用裝置可用 `--no-cache`。部分字比對仍掃全部索引，純網頁查詢看目錄同列〔提示〕後開完整紀錄。
 
 不同人物、品牌與商品 SKU 各自有獨立紀錄及目錄入口；同一對象的中英文名／藝名等仍作別名，不用別名假充另一位人物。共用背景的來源寫法、逐項範圍與拆分防護見 [獨立對象紀錄](docs/record-authoring.md)。
 

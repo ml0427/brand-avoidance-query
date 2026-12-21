@@ -2,16 +2,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import {
   asStringArray,
-  filterBrands,
+  matchRecords,
   identityTerms,
   normalizeBrandList,
   normalizeText,
   validateBrandRecord,
 } from "../app-core.mjs";
 import { compileRecords } from "../data/compile-records.mjs";
+import { riskRecords } from "../data/records/index.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
@@ -25,6 +26,10 @@ const DEFAULT_POSITIVE_SMOKE_TESTS = [
 ];
 
 const GENERIC_SEARCH_FIELD_TERMS = [
+  "鮮榨柳橙汁", "鮮榨柳橙汁 300mL", "盲盒", "NVR", "XVR", "IP Camera", "PTZ Camera",
+  "ASR", "TTS", "EV battery", "bus battery", "energy storage", "mobile forensics",
+  "digital forensics", "AI video analytics", "除蟎機", "熱水壺", "洗碗機", "商用空調", "家用空調",
+  "指定中常委", "第14屆青年團總團長", "祭煞補運", "收驚安神", "祈安禮斗",
   "珍珠芭樂",
   "鳳梨酥",
   "行動電源",
@@ -395,7 +400,23 @@ function listMjsFiles(directoryPath) {
 }
 
 function idsForQuery(brands, query) {
-  return filterBrands(brands, { query }).map((brand) => brand.id);
+  return matchRecords(brands, query).map((hit) => hit.recordId);
+}
+
+// Validate registration by object identity, not just counts or coincident IDs.
+export async function checkRegistration(directory, registered) {
+  const pending = new Set(registered);
+  for (const file of fs.readdirSync(directory).sort()) {
+    if (file === "index.mjs" || !file.endsWith(".mjs")) continue;
+    const { records } = await import(pathToFileURL(path.join(directory, file)).href);
+    if (!Array.isArray(records) || !records.length) throw new Error(`Missing records export: ${file}`);
+    for (const record of records) {
+      if (!pending.delete(record)) throw new Error(`Unregistered or repeated source: ${file}: ${record.id}`);
+      const values = identityTerms(record).map((term) => term.value);
+      if (new Set(values).size !== values.length) throw new Error(`Redundant identity value: ${file}: ${record.id}`);
+    }
+  }
+  if (pending.size) throw new Error(`Not owned by a source module: ${[...pending][0].id}`);
 }
 
 function formatList(items, limit = 10) {
@@ -481,6 +502,34 @@ export function validateRecords(raw, options = {}) {
     } else {
       pass("duplicate-ids", "no duplicate IDs");
     }
+
+    const invalidMetadata = [];
+    const canonicalNames = new Set(raw.map((item) => normalizeText(item.name)));
+    for (const item of raw) {
+      const problem = (message) => invalidMetadata.push({ id: item.id, message });
+      const context = [item.eventTitle, ...(Array.isArray(item.relations) ? item.relations : [])];
+      const identity = identityTerms(item);
+      const terms = new Set(identity.map((term) => term.key));
+      if (identity.some((term) => term.field === "identifiers" && canonicalNames.has(term.key))) {
+        problem("Identifier repeats an entity name; check ownership and use relations for context");
+      }
+      if (context.some((term) => term !== undefined && (typeof term !== "string" ||
+          !term.trim() || terms.has(normalizeText(term))))) problem("Invalid or searchable event/relationship");
+      if (item.relations !== undefined && !Array.isArray(item.relations)) problem("Expected relations array");
+      if (identity.some(({ key }) => /^(?:reviewed:|(?:instagram|facebook|threads|line|抖音|製造商|製造端|製造地點|國內負責廠商|批號):)|(?:爭議|案定讞|一審判刑|案起訴審理中)$/u.test(key))) {
+        problem("Role, annotation or platform label in search keys");
+      }
+      if (item.primaryCategory === "其他" || (item.primaryCategory && !item.tags?.length)) problem("Unmapped categories");
+      if (!Array.isArray(item.sources) || item.sources.some((s) => !s?.title?.trim() || !s?.note?.trim())) {
+        problem("Missing source title or scope note");
+      } else if (!item.sources.length && item.status === "watchlist" &&
+          !(item.avoidReasons?.some((reason) => ["既有群組關聯風險", "原群組已列名的品牌關聯觀察"].includes(reason)) &&
+            item.aiNotes?.includes("由群組") && item.aiNotes.includes("來源"))) {
+        problem("Watchlist requires attribution or an explicit inherited source gap");
+      }
+    }
+    if (invalidMetadata.length) fail("identity-metadata", "Check search keys, classification and attribution", invalidMetadata);
+    else pass("identity-metadata", "context is separate from identity keys; sources and classification checked");
 
     const genericSearchFieldHits = [];
     for (const brand of brands) {
@@ -651,7 +700,7 @@ function finalizeResult({ errors, warnings, passed, details }) {
   };
 }
 
-export function main(argv = process.argv.slice(2)) {
+export async function main(argv = process.argv.slice(2)) {
   const options = parseArgs(argv);
   if (options.help) {
     console.log(usage());
@@ -660,6 +709,7 @@ export function main(argv = process.argv.slice(2)) {
 
   let validation;
   try {
+    await checkRegistration(path.join(rootDir, "data/records"), riskRecords);
     validation = validateRecords(compileRecords(), options);
     validation.passed.unshift({ check: "compile", message: "compiled records directly from source modules" });
   } catch (error) {
@@ -755,7 +805,7 @@ export function main(argv = process.argv.slice(2)) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    process.exitCode = main();
+    process.exitCode = await main();
   } catch (error) {
     console.error(`Brand avoidance validation: FAIL\n${error.stack ?? error.message}`);
     process.exitCode = 1;

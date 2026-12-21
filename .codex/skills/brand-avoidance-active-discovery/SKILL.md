@@ -53,6 +53,8 @@ description: Discover precise brand-avoidance candidates from current public sou
 
 ## Evidence And Scope Check
 
+依 `npm run reviews` 可找到到期及缺獨立來源的線索。分別列對象、事件、關係、來源實際支持的批號／角色以及仍待核的部分，不把新公告複製到整個群組，也不替編輯階段更新日期。
+
 - 優先使用政府／法院／官方名單、企業與當事人原始公開資料，再以具名可信報導補脈絡。社群線索不自行升為來源確認。
 - 每個來源保留直接 URL、日期、種類及實際支持的窄幅事實；身分橋接與爭議主張分開。
 - 分開來源可見事實、使用者個人判斷、外部可驗證事實與法律定性；建議狀態與 confidence 依 AGENTS，不因未違法就否定個人避開理由。

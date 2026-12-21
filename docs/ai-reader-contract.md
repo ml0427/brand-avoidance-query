@@ -9,6 +9,14 @@ All artifact URLs are relative to the JSON document containing them. Readers res
 
 ## Manifest
 
+Always fetch the manifest, including on a warm lookup. Clients may cache raw
+non-redirected artifacts by SHA-256, rechecking length and digest against this
+manifest before parsing. A corrupt cache entry is a miss. On a failed attempt,
+restart once without any cache. The Python reader enables a bounded cache only
+for the default site or explicit `--cache-dir`; `--no-cache` disables it.
+Partial scans fetch at most four shards concurrently, consume every shard in
+manifest order and require canonical-name coverage of all record IDs.
+
 Required fields: `schemaVersion: 1`, `searchVersion: 1`, `dataVersion`, `sourceCommit`, `sourceCommitTime`, `recordCount`, `inventory`, `indexes`, `catalog`, `recordBase`, `schemas`. `sourceDirty` is a boolean identifying a local working-tree build, not a deployed release. `dataVersion` is the SHA-256 of inventory.json bytes. Versioned files live under `v1/<dataVersion>/`. No compatibilityUrl.
 
 `indexes` is an ordered array of file descriptors with inclusive `firstKey`, `lastKey`, `entryCount`. Ranges must not overlap. Keys are compared as UTF-8 bytes. Exact requests select at most one range; partial requests scan every index. Empty corpora use an empty indexes array. `inventory` and `catalog` are descriptors; `recordBase` is a relative directory URL; `schemas` maps schema names to descriptors.
@@ -20,6 +28,14 @@ Each shard is `{schemaVersion: 1, entries: [...]}` and is at most 65536 bytes. A
 Normalization: collapse whitespace, trim, NFKC, then Unicode lowercase (not casefold). Identifier display labels are stripped only from the explicit whitelist shared by app-core and reader: 條碼, barcode, SKU, 型號, 網域, 地址, 公開帳號, 官方網站. Never strip arbitrary colons, URL schemes or ports. Index keys never include country, summary, categories, reasons or source text.
 
 ## Record
+
+Compiled records carry `primaryCategory` and `tags` derived from `categories`.
+Only categories govern judicial and party navigation. Optional `eventTitle`
+and `relations` (scoped text strings) describe context, not search terms,
+additional targets, resolved identities or evidence of another subject's conduct.
+Empty sources on inherited watchlist records indicate a gap, not confirmation.
+Inline 〔hints〕 in the name catalog help find same-prefix alternate keys; they
+do not add rows or replace full-record checks. The v1 index format is unchanged.
 
 Envelope: `{schemaVersion: 1, record: <complete compiled source record>, sourceLinks: [...]}`.
 Each source link is `{sourceIndex, originalUrl, url}` and covers one nonempty source URL. External HTTP(S) references keep their URL. Approved relative evidence resolves as `../evidence/...` relative to this record document. Empty source URLs remain notes in record.sources without a fabricated link. Preserve all original record values and internal array order, especially aiNotes, sources.note, lastReviewed, temporaryUntil, reviewAfter and temporaryAlertReason.

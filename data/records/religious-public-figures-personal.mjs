@@ -5,9 +5,9 @@ export const records = [
     id: "longde-yung-jing-rinpoche-fazang-life-release-personal-20260817",
     name: "龍德嚴淨仁波切",
     aliases: ["龍德上師"],
-    identifiers: ["fazang.org"],
+    relations: ["fazang.org 是團體網站，僅用作官方人物頁的身分橋接，不是個人網域。"],
     country: "台灣",
-    categories: ["宗教／公益團體"],
+    categories: ["人物", "宗教"],
     avoidReasons: [
       "使用者個人避雷（與中華大悲法藏佛教會直接相關人士）",
       "公開資料顯示其為觀音山／該會保育放流方案的住持與帶領者",
@@ -50,7 +50,7 @@ export const records = [
     id: "lin-ailong-marine-conservation-foundation-life-release-personal-20260817",
     name: "林愛龍",
     country: "台灣",
-    categories: ["宗教／公益團體"],
+    categories: ["人物", "保育合作"],
     avoidReasons: [
       "使用者個人避雷（與中華大悲法藏佛教會保育放流方案的直接合作方）",
       "公開資料顯示其代表海漁基金會參與合作意向及放流方案",
@@ -81,7 +81,7 @@ export const records = [
     id: "hsieh-hengyi-fisheries-research-life-release-personal-20260817",
     name: "謝恆毅",
     country: "台灣",
-    categories: ["宗教／公益團體"],
+    categories: ["人物", "保育合作"],
     avoidReasons: [
       "使用者個人避雷（與中華大悲法藏佛教會保育放流方案的直接合作方）",
       "公開資料顯示其代表水產試驗所參與合作、簽署及技術說明",
@@ -118,7 +118,7 @@ export const records = [
     id: "fang-hsiangchuan-penghu-university-life-release-personal-20260817",
     name: "方祥權",
     country: "台灣",
-    categories: ["宗教／公益團體"],
+    categories: ["人物", "保育合作"],
     avoidReasons: [
       "使用者個人避雷（與中華大悲法藏佛教會保育放流方案的公開技術／合作關聯）",
       "公開資料稱其協助介紹合作並參與海洋生態說明",
@@ -149,7 +149,7 @@ export const records = [
     id: "chang-yungchou-marine-release-training-personal-20260817",
     name: "張永州",
     country: "台灣",
-    categories: ["宗教／公益團體"],
+    categories: ["人物", "保育合作"],
     avoidReasons: [
       "使用者個人避雷（與中華大悲法藏佛教會保育放流團隊的公開訓練關聯）",
       "公開資料顯示其為海域放流權責人員課程講師",

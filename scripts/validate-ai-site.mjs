@@ -42,12 +42,26 @@ export function validateSite({ siteDir = path.join(ROOT, "_site"), records = com
   let fileCount = 0;
   try {
     const validators = schemaValidators();
+    const actualFiles = siteFiles(siteDir);
+    fileCount = actualFiles.length;
     manifest = JSON.parse(fs.readFileSync(path.join(siteDir, "manifest.json"), "utf8"));
     if (!validators.manifest(manifest)) throw new Error(`Manifest schema: ${JSON.stringify(validators.manifest.errors)}`);
     if (requireClean && manifest.sourceDirty) throw new Error("Production artifact has uncommitted source changes");
     if (process.env.GITHUB_SHA && requireClean && manifest.sourceCommit !== process.env.GITHUB_SHA) throw new Error("Artifact commit differs from workflow commit");
     const prefix = `v1/${manifest.dataVersion}/`;
-    const read = (file) => fs.readFileSync(path.join(siteDir, safeRelativePath(file)));
+    const knownFiles = new Set(actualFiles);
+    const expected = generateSite({ records, evidenceFiles, sourceCommit: manifest.sourceCommit, sourceCommitTime: manifest.sourceCommitTime, sourceDirty: manifest.sourceDirty });
+    if (!isDeepStrictEqual(actualFiles, [...expected.files.keys()].sort(compareUtf8))) throw new Error("Published file allowlist differs from the source-generated site");
+    // Check parity and links on the same read as the inventory checksum.
+    const checked = new Set();
+    const read = (file) => {
+      if (!knownFiles.has(file)) throw new Error(`Unexpected file: ${file}`);
+      const bytes = fs.readFileSync(path.join(siteDir, safeRelativePath(file)));
+      if (!bytes.equals(expected.files.get(file))) errors.push(`Source/output parity failed: ${file}`);
+      checkLinks(file, bytes, knownFiles, errors);
+      checked.add(file);
+      return bytes;
+    };
     const verify = (item) => {
       if (!item.url.startsWith(prefix)) throw new Error(`Artifact outside the selected version: ${item.url}`);
       const bytes = read(item.url);
@@ -59,6 +73,7 @@ export function validateSite({ siteDir = path.join(ROOT, "_site"), records = com
     const inventory = JSON.parse(inventoryBytes);
     if (!validators.inventory(inventory)) throw new Error(`Inventory schema: ${JSON.stringify(validators.inventory.errors)}`);
     const paths = new Set();
+    const indexes = new Map();
     let previousPath = "";
     for (const file of inventory.files) {
       safeRelativePath(file.path);
@@ -71,30 +86,31 @@ export function validateSite({ siteDir = path.join(ROOT, "_site"), records = com
         throw new Error(`Catalog page exceeds byte limit: ${file.path}`);
       }
       const type = file.path.startsWith("records/") && file.path.endsWith(".json") ? "record" : file.path.startsWith("index/") ? "index" : null;
-      if (type && !validators[type](JSON.parse(bytes))) throw new Error(`${type} schema: ${file.path}: ${JSON.stringify(validators[type].errors)}`);
+      if (type) {
+        const document = JSON.parse(bytes);
+        if (!validators[type](document)) throw new Error(`${type} schema: ${file.path}: ${JSON.stringify(validators[type].errors)}`);
+        if (type === "index") indexes.set(prefix + file.path, { file, document });
+        if (type === "record" && document.record.primaryCategory &&
+            !document.record.tags?.every((tag) => document.record.categories.includes(tag))) {
+          throw new Error(`Unscoped category tag: ${file.path}`);
+        }
+      }
     }
     let previousKey = null;
     for (const shard of manifest.indexes) {
-      const bytes = verify(shard);
-      if (bytes.length > SHARD_LIMIT) throw new Error("Oversized index shard");
-      const data = JSON.parse(bytes);
-      if (!validators.index(data)) throw new Error("Invalid index shard schema");
+      const index = indexes.get(shard.url);
+      if (!index || shard.bytes !== index.file.bytes || shard.sha256 !== index.file.sha256) throw new Error("Index descriptor mismatch");
+      indexes.delete(shard.url);
+      if (shard.bytes > SHARD_LIMIT) throw new Error("Oversized index shard");
+      const data = index.document;
       if (data.entries.length !== shard.entryCount || data.entries[0].key !== shard.firstKey || data.entries.at(-1).key !== shard.lastKey) throw new Error("Index range metadata mismatch");
       for (const entry of data.entries) {
         if (previousKey !== null && compareUtf8(previousKey, entry.key) >= 0) throw new Error("Overlapping or unordered index keys");
         previousKey = entry.key;
       }
     }
-    const actualFiles = siteFiles(siteDir);
-    fileCount = actualFiles.length;
-    const expected = generateSite({ records, evidenceFiles, sourceCommit: manifest.sourceCommit, sourceCommitTime: manifest.sourceCommitTime, sourceDirty: manifest.sourceDirty });
-    if (!isDeepStrictEqual(actualFiles, [...expected.files.keys()].sort(compareUtf8))) throw new Error("Published file allowlist differs from the source-generated site");
-    const knownFiles = new Set(actualFiles);
-    for (const [file, expectedBytes] of expected.files) {
-      const bytes = read(file);
-      if (!bytes.equals(expectedBytes)) errors.push(`Source/output parity failed: ${file}`);
-      checkLinks(file, bytes, knownFiles, errors);
-    }
+    if (indexes.size) throw new Error("Indexes missing from manifest");
+    for (const file of actualFiles) if (!checked.has(file)) read(file);
     if (manifest.recordCount !== records.length) errors.push("Source and manifest counts differ");
   } catch (error) {
     errors.push(error.message);

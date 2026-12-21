@@ -7,7 +7,6 @@ import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { compileRecords } from "../data/compile-records.mjs";
-import { broadCategoryOverrides, recordCleanups } from "../data/record-overrides.mjs";
 import { records as baselineRecords } from "../data/records/baseline-records.mjs";
 import { riskRecords } from "../data/records/index.mjs";
 
@@ -52,15 +51,12 @@ test("the six restored baseline records are present in the sole source list", ()
   }
 });
 
-test("compilation is JSON-plain, deterministic, detached and does not mutate real sources or overrides", () => {
-  const snapshot = JSON.stringify([riskRecords, [...recordCleanups], [...broadCategoryOverrides]]);
+test("compilation is JSON-plain, deterministic, detached and rejects production overrides", () => {
+  const snapshot = JSON.stringify(riskRecords);
   deepFreeze(riskRecords);
-  for (const cleanup of recordCleanups.values()) {
-    deepFreeze(cleanup);
-  }
-  for (const categories of broadCategoryOverrides.values()) {
-    deepFreeze(categories);
-  }
+  const shadow = new Map([[riskRecords[0].id, { summary: "shadow" }]]);
+  assert.throws(() => compileRecords({ cleanups: shadow }), /overrides are forbidden/);
+  assert.throws(() => compileRecords({ categoryOverrides: shadow }), /overrides are forbidden/);
 
   const first = compileRecords();
   const second = compileRecords();
@@ -68,7 +64,7 @@ test("compilation is JSON-plain, deterministic, detached and does not mutate rea
   assert.deepEqual(first, JSON.parse(JSON.stringify(first)));
   first[0].sources.push({ title: "Output-only mutation" });
   first[0].categories.push("Output-only category");
-  assert.equal(JSON.stringify([riskRecords, [...recordCleanups], [...broadCategoryOverrides]]), snapshot);
+  assert.equal(JSON.stringify(riskRecords), snapshot);
   assert.deepEqual(compileRecords(), second);
 });
 

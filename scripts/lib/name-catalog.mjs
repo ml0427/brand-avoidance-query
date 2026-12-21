@@ -31,17 +31,40 @@ const compareMatch = (left, right) => fieldRank(left.field) - fieldRank(right.fi
 
 function matchRows(entries) {
   const representatives = new Map();
+  const variants = new Map();
   for (const { key, routeKey, matches } of entries) {
     for (const match of matches) {
       const candidate = { ...match, key, routeKey };
+      if (!variants.has(match.recordId)) variants.set(match.recordId, []);
+      variants.get(match.recordId).push(candidate);
       const previous = representatives.get(match.recordId);
       if (!previous || compareMatch(candidate, previous) < 0) representatives.set(match.recordId, candidate);
     }
   }
   return [...representatives.values()].sort((left, right) => compareUtf8(left.routeKey, right.routeKey) || compareUtf8(left.key, right.key) || compareUtf8(left.recordId, right.recordId)).map((match) => ({
     section: "",
-    render: (file, branch) => `<li data-key="${escapeHtml(match.key)}" data-match-field="${escapeHtml(match.field)}" data-record-name="${escapeHtml(match.name)}"><span class="tree-branch" aria-hidden="true">${branch}</span><span class="tree-label"><a href="${escapeHtml(relativeHref(file, `records/${match.recordId}.html`))}">${escapeHtml(match.value)}</a>${match.name !== match.value ? ` <small>(${escapeHtml(match.name)})</small>` : ""}</span></li>`,
+    render: (file, branch) => {
+      const label = match.name !== match.value ? ` <small>(${escapeHtml(match.name)})</small>` : "";
+      const hints = alternateNames(match, variants.get(match.recordId));
+      return `<li data-key="${escapeHtml(match.key)}" data-match-field="${escapeHtml(match.field)}" data-record-name="${escapeHtml(match.name)}"><span class="tree-branch" aria-hidden="true">${branch}</span><span class="tree-label"><a href="${escapeHtml(relativeHref(file, `records/${match.recordId}.html`))}">${escapeHtml(match.value)}</a>${label}${hints}</span></li>`;
+    },
   }));
+}
+
+// Navigation hints only: suppress typography variants, never alter searchable keys.
+function alternateNames(match, variants) {
+  if (variants.length < 2) return "";
+  const compact = (value) => value.normalize("NFKC").toLowerCase().replace(/\s/gu, "").replaceAll("咖喱", "咖哩");
+  const visible = [match.value, match.name].map(compact);
+  const hints = [];
+  const seen = new Set();
+  for (const { value } of variants.sort(compareMatch)) {
+    const normalized = compact(value);
+    if (visible.some((name) => name.includes(normalized)) || seen.has(normalized)) continue;
+    seen.add(normalized);
+    hints.push(escapeHtml(value));
+  }
+  return hints.length ? ` <small>〔${hints.join("、")}〕</small>` : "";
 }
 
 function renderRows(rows, file) {

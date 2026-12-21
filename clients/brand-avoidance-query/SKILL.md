@@ -24,7 +24,8 @@ names and JSON exact keys are unchanged; do not apply this rule to exact queries
 Aliases and identifiers use the same navigation. Each catalog node, including
 its continuation pages, shows one representative per recordId: name, else alias,
 else identifier. Deduplication is per node, not global: Cheap and 鄭才暐 retain
-both C and 鄭 entry points. Other variants remain in the full record and JSON indexes.
+both C and 鄭 entry points. Inline 〔hints〕 are alternate values for that same row,
+not separate records. Other variants remain in the full record and JSON indexes.
 If an alias is not printed, inspect candidate records under its prefix before
 claiming no-match; do not require the representative text to equal the query.
 Different recordIds with the same name are retained. Open every matching record and
@@ -52,6 +53,9 @@ python scripts/search_brand.py "identifier" --evaluation-date 2026-10-28
 
 Exact mode is the default and compares complete normalized names, aliases and
 identifiers. It does not search country, categories, summary, reasons or sources.
+Read `primaryCategory` (string), `tags` (string array), and any `relations`
+(string array) or `eventTitle` (string) in the original record as context only.
+None are identity keys, even in partial mode.
 Only recognized identifier display labels are stripped; URL schemes, ports and
 arbitrary colon prefixes are preserved. Generic queries may be explored using
 partial mode, but a candidate is never an identity conclusion.
@@ -60,6 +64,17 @@ Optional `--manifest-url` overrides `BRAND_AVOIDANCE_MANIFEST_URL`, which overri
 the default entry. `--limit` must be positive. `--evaluation-date` is a strict
 `YYYY-MM-DD` Taipei calendar date; when omitted, the reader uses the current date
 in Asia/Taipei. There is no legacy URL, category-list command or array fallback.
+
+The reader always requests the manifest. Only the default manifest URL enables
+disk caching automatically. `--cache-dir PATH` explicitly opts in a trusted
+custom site; `--no-cache` overrides it and skips both reads and writes. The
+`brand-avoidance-v1` subdirectory under that path (default: Windows LocalAppData
+or XDG cache home, falling back to ~/.cache) retains up to 32 MiB / 2048 files
+after cleanup. Cached indexes and selected records may reveal lookup interests.
+Each use verifies bytes and SHA-256 against the current descriptors and parses
+the original JSON again. Partial mode checks every shard, up to four at a time.
+Missing or corrupt entries are fetched again; a failed attempt retries from a
+fresh manifest without disk cache. There is no offline fallback.
 
 ## Interpret
 

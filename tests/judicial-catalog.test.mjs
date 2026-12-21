@@ -422,13 +422,13 @@ test("T13 all generated party pages and pagination are inventoried in one determ
   assert(!("party" in first.manifest));
 });
 
-test("T14 preserved record, index, schema, evidence and name-catalog snapshot bytes equal the pre-party fixture baseline", () => {
+test("T14 record, index, extended context schema, evidence and name-catalog snapshot bytes match the reviewed fixture", () => {
   const records = [sample("a"), sample("b", { categories: ["政治／公眾人物"] })];
   const site = generateSite({ records, evidenceFiles: new Map([["evidence/synthetic.txt", Buffer.from("synthetic fixture\n")]]) });
   const prefix = `v1/${site.manifest.dataVersion}/`;
   const preserved = [...site.files].filter(([file]) => file.startsWith(prefix) && /^(?:records|index|schemas|evidence|catalog)\//u.test(file.slice(prefix.length)))
     .map(([file, bytes]) => ({ path: file.slice(prefix.length), bytes: bytes.length, sha256: sha256(bytes) })).sort((a, b) => Buffer.compare(Buffer.from(a.path), Buffer.from(b.path)));
-  assert.equal(sha256(jsonBytes(preserved)), "d4523e7b6038e7c4bc51adfa8bead63fa79e043660151dffa5807c7c28c59d69");
+  assert.equal(sha256(jsonBytes(preserved)), "af9c7363f37c673e3e8b4bac76a82c0ebc21e37bb10a6495340d8fbdfbad697f");
 });
 
 test("T15 synthetic site validates and tampering a deep party page is rejected by its exact inventory target", () => {

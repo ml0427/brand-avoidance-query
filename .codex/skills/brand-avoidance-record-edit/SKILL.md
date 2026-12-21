@@ -16,7 +16,7 @@ description: Edit authorized brand-avoidance source records after targets and ev
 ## Source Model
 
 - 唯一紀錄來源：`data/records/*.mjs`；既有實體優先補同一筆。
-- 共用清理後結果：`data/compile-records.mjs` 的 `compileRecords()`，套用 cleanup／override 並依 ID 排序。編輯後須檢查清理規則是否遮蔽了預期來源值；有衝突交回主代理，不自行新增第二套優先序。
+- 先讀 `docs/record-authoring.md` 的單筆及拆群範例。正式來源不用覆寫表；編譯器只去掉字面完全重複的搜尋值，保留不同拼法。新增模組必須匯出 records，在 `data/records/index.mjs` 匯入並展開一次，確認 `compileRecords()` 真的讀到每個 ID。
 - 公開證據核准來源：`data/public-evidence.json`，依 AGENTS 審核路徑、公開範圍及 SHA-256。
 - 產物由 verify-publish 的 build 生成；不讀退役全集補資料，也不執行舊 merge／gen。
 
@@ -24,10 +24,12 @@ description: Edit authorized brand-avoidance source records after targets and ev
 
 1. 先讀 `git status --short --branch` 與相關既有異動；保留不屬本任務的修改及未追蹤檔。以 rg 搜 `data/records/`，再以 compileRecords 與共用精準比對確認既有實體、同名與最小適用範圍。
 2. 用 apply_patch 修改適當領域來源。保留 id、name、aliases、必要 identifiers、country、categories、avoidReasons、confidence、status、summary、sources、aiNotes 及需要的 lastReviewed／短期警示日期與原因；不為改技術格式重判既有風險。
-3. name／aliases／identifiers 只放穩定實體名稱與必要識別。泛稱、理由／事件詞、未確認指控及台灣公司稅籍號碼不能入任何紀錄欄位；不以禁查泛稱來修補錯誤 alias。
+3. name／aliases／identifiers 只放本體與穩定識別。填完整帳號、裸條碼或批號，保留有意義的 @、網址及跨字頭拼法。不要重複正式名稱。理由、平台標籤、事件、泛稱、關係人不作鍵；台灣公司稅籍號碼連來源備註也不存。
 4. summary 寫明收錄理由與範圍，aiNotes 與 sources.note 保留不可推論的部分。來源可見事實、使用者主觀理由、外部事實／法律定性分開；單一 SKU／分店不擴大為全品牌。
 5. 依 AGENTS 保存證據雜湊、核准公開清單與必要筆記。身份橋接不自動證明爭議，未核准或無法歸屬的重大人物指控不發布。
-6. 以清理後編譯結果核對這筆實際欄位；保留完整來源 note 與內部陣列順序，不把未讀取／編譯失敗當成無紀錄。
+6. categories 首項選本體，細項限本對象；不要手填 primaryCategory 或 tags。拆群逐一分配分類、來源及範圍，勿由母品牌推斷子品牌、由人物案件推斷公司責任。不同事件保留各自 ID／來源；eventTitle 放事件，relations 寫關聯角色與限制，兩者不會繼承或索引。
+7. 警示用 `npm run reviews` 查到期及缺來源。查不到結果保留個人偏好與原期限，明列待核。來源需 title、url、date、note，來源不公開用空 url，不能虛構查核日期或用母卡資料補空白。
+8. 比對原始與編譯結果：新增／更新的每個 ID、來源、類別、日期及實際命中欄位。用 matchRecords 精準查 SKU、帳號、別名；負查關係人不回本 ID，另用 partial 看候選。不是只跑 grep 或確認有任意結果。
 
 ## Handoff
 

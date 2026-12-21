@@ -68,6 +68,9 @@ export function loadEvidence(records, { rootDir = ROOT, policy = JSON.parse(fs.r
   }
   const required = new Set(records.flatMap((record) => (record.sources ?? []).map((source) => source.url)).filter((url) => url && !/^https?:\/\//iu.test(url)));
   const files = new Map();
+  const tracked = requireTracked && required.size ? new Set(execFileSync(
+    "git", ["ls-files", "-z", "--", "evidence/"], { cwd: rootDir, encoding: "utf8" },
+  ).split("\0")) : null;
   for (const file of [...required].sort(compareUtf8)) {
     safeRelativePath(file);
     if (!approved.has(file)) throw new Error(`Evidence is not approved: ${file}`);
@@ -77,7 +80,7 @@ export function loadEvidence(records, { rootDir = ROOT, policy = JSON.parse(fs.r
       if (fs.lstatSync(current).isSymbolicLink()) throw new Error(`Evidence symlink: ${file}`);
     }
     if (!fs.statSync(current).isFile()) throw new Error(`Not an evidence file: ${file}`);
-    if (requireTracked) execFileSync("git", ["ls-files", "--error-unmatch", "--", file], { cwd: rootDir, stdio: "pipe" });
+    if (tracked && !tracked.has(file)) throw new Error(`Untracked evidence: ${file}`);
     const bytes = fs.readFileSync(current);
     if (sha256(bytes) !== approved.get(file)) throw new Error(`Evidence checksum changed: ${file}`);
     files.set(file, bytes);
@@ -89,14 +92,15 @@ export function partitionEntries(entries, maxBytes = SHARD_LIMIT) {
   if (!Number.isInteger(maxBytes) || maxBytes < 1 || maxBytes > SHARD_LIMIT) throw new Error("Invalid shard budget");
   const shards = [];
   let chunk = [];
-  let chunkBytes = jsonBytes({ schemaVersion: 1, entries: [] }).length;
+  const envelopeBytes = jsonBytes({ schemaVersion: 1, entries: [] }).length;
+  let chunkBytes = envelopeBytes;
   for (const entry of entries) {
     const size = jsonBytes(entry).length - 1;
-    if (jsonBytes({ schemaVersion: 1, entries: [entry] }).length > maxBytes) throw new Error(`Index entry exceeds shard budget: ${entry.key}`);
+    if (envelopeBytes + size > maxBytes) throw new Error(`Index entry exceeds shard budget: ${entry.key}`);
     if (chunk.length && chunkBytes + size + 1 > maxBytes) {
       shards.push(chunk);
       chunk = [];
-      chunkBytes = jsonBytes({ schemaVersion: 1, entries: [] }).length;
+      chunkBytes = envelopeBytes;
     }
     chunkBytes += size + (chunk.length ? 1 : 0);
     chunk.push(entry);
@@ -170,6 +174,8 @@ export function generateSite({ records, evidenceFiles = new Map(), sourceCommit 
 > 使用者個人避開紀錄與公開來源備忘；不是法律定論。
 
 ## 只有網址，不能執行程式
+
+同列〔〕內是同字頭的其他查詢提示，不是新紀錄。單筆 primaryCategory 是主分類，tags 為細項。eventTitle 是事件，relations 是關聯背景，都不是本人別名或額外避開對象。查詢時以台北日期判斷：超過 temporaryUntil 只作歷史警示，reviewAfter 當日起待核；缺個別來源不能視為獨立證實。
 
 從[名稱目錄](${manifest.catalog.url}) 選 A-Z、中文首字、數字或其他文字／符號的實際字頭連結，再循完整名稱、別名或識別鍵開啟所有命中紀錄。例如「文姿雲」選「文」，不需要猜 UTF-8 排序區間。組別過大才按後續字頭細分；有下一頁時繼續讀到結束。路徑以實際連結為準，不猜頁碼或自行計算 Unicode 檔名。
 

@@ -9,6 +9,7 @@ import os
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -172,6 +173,11 @@ class ReaderTests(unittest.TestCase):
         self.server.requests.clear()
         self.server.routes = {}
 
+    def cache_dir(self):
+        temp = tempfile.TemporaryDirectory(dir=Path(__file__).parent)
+        self.addCleanup(temp.cleanup)
+        return Path(temp.name)
+
     def deploy(self, snapshot):
         self.server.routes = dict(snapshot.routes)
         self.server.routes["/project/manifest.json"] = encode(snapshot.manifest)
@@ -193,6 +199,139 @@ class ReaderTests(unittest.TestCase):
         self.assertNotIn("matches", result)
         self.assertNotIn("totalMatches", result)
         self.assertEqual(self.server.requests.count("/project/manifest.json"), 2)
+
+    def test_cache_revalidates_manifest_and_rebases_unchanged_content(self):
+        cache = self.cache_dir()
+        first = Snapshot([record(), record("z", "Zulu")])
+        self.deploy(first)
+        cold = self.search(mode="partial", cache_dir=cache)
+        self.server.requests.clear()
+        self.assertEqual(self.search(mode="partial", cache_dir=cache), cold)
+        self.assertEqual(self.server.requests, ["/project/manifest.json"])
+        self.server.requests.clear()
+        changed = Snapshot([record(), record("z", "Zebra")])
+        self.deploy(changed)
+        result = self.search(mode="partial", cache_dir=cache)
+        self.assertEqual(result["dataVersion"], changed.data_version)
+        self.assertEqual(result["matches"][0]["sourceLinks"][1]["url"],
+                         self.base + changed.prefix + "evidence/proof.png")
+        self.assertEqual(self.server.requests, ["/project/manifest.json", changed.prefix + "index/0001.json"])
+        self.server.routes.clear()
+        with self.assertRaises(reader.ReaderError):
+            self.search(cache_dir=cache)
+
+    def test_cache_corruption_and_missing_files_are_repaired(self):
+        cache = self.cache_dir()
+        snap = Snapshot([record()])
+        self.deploy(snap)
+        expected = self.search(cache_dir=cache)
+        root = reader.ArtifactCache(cache).root
+        shard = root / snap.manifest["indexes"][0]["sha256"]
+        item = root / hashlib.sha256(snap.files["records/alpha.json"]).hexdigest()
+        shard.write_bytes(b"x" * shard.stat().st_size)
+        item.write_bytes(item.read_bytes()[:-1])
+        self.server.requests.clear()
+        self.assertEqual(self.search(cache_dir=cache), expected)
+        self.assertEqual(len(self.server.requests), 3)
+        self.assertEqual(shard.read_bytes(), snap.files["index/0000.json"])
+        self.assertEqual(item.read_bytes(), snap.files["records/alpha.json"])
+        item.unlink()
+        self.server.requests.clear()
+        self.assertEqual(self.search(cache_dir=cache), expected)
+        self.assertEqual(len(self.server.requests), 2)
+
+    def test_warm_partial_missing_shard_fails_and_retries_all_without_cache(self):
+        cache = self.cache_dir()
+        snap = Snapshot([record(), record("z", "Zulu")])
+        self.deploy(snap)
+        self.search(cache_dir=cache)
+        self.server.requests.clear()
+        del self.server.routes[snap.prefix + "index/0001.json"]
+        with self.assertRaises(reader.ReaderError):
+            self.search(mode="partial", limit=1, cache_dir=cache)
+        self.assertEqual(self.server.requests.count("/project/manifest.json"), 2)
+        self.assertEqual(self.server.requests.count(snap.prefix + "index/0000.json"), 1)
+        self.assertEqual(self.server.requests.count(snap.prefix + "index/0001.json"), 2)
+
+    def test_cache_opt_in_disable_and_io_failure(self):
+        cache = self.cache_dir()
+        self.assertIsNone(reader.artifact_cache(self.url, None, False))
+        self.assertIsNone(reader.artifact_cache(reader.DEFAULT_MANIFEST_URL + ".other", None, False))
+        self.assertIsNotNone(reader.artifact_cache(reader.DEFAULT_MANIFEST_URL, None, False))
+        self.deploy(Snapshot([record()]))
+        expected = self.search(cache_dir=cache)
+        self.server.requests.clear()
+        status, result = self.cli(["Alpha", "--manifest-url", self.url, "--cache-dir", str(cache),
+                                   "--no-cache", "--evaluation-date", "2026-10-28"])
+        self.assertEqual((status, result), (0, expected))
+        self.assertEqual(len(self.server.requests), 3)
+        blocked = cache / "not-a-directory"
+        blocked.write_bytes(b"keep")
+        self.assertEqual(self.search(cache_dir=blocked), expected)
+        self.assertEqual(blocked.read_bytes(), b"keep")
+
+    def test_cache_limits_only_evict_managed_files(self):
+        cache = self.cache_dir()
+        root = reader.ArtifactCache(cache).root
+        root.mkdir()
+        (root / "unrelated").write_bytes(b"keep")
+        with mock.patch.object(reader, "MAX_CACHE_BYTES", 1100), mock.patch.object(reader, "MAX_CACHE_FILES", 2):
+            for i in range(5):
+                self.deploy(Snapshot([record("id%d" % i, "Name%d" % i)]))
+                self.assertEqual(self.search("Name%d" % i, cache_dir=cache)["totalMatches"], 1)
+            files = [p for p in root.iterdir() if p.name != "unrelated"]
+            self.assertTrue(0 < len(files) <= 2)
+            self.assertLessEqual(sum(p.stat().st_size for p in files), 1100)
+            self.assertEqual((root / "unrelated").read_bytes(), b"keep")
+
+    def test_partial_requires_name_coverage_even_on_no_match(self):
+        snap = Snapshot([record(aliases=["Beta"])])
+        snap.manifest["indexes"].pop(0)
+        self.assert_unavailable(snap, query="missing", mode="partial")
+
+    def test_parallel_scan_is_bounded_and_keeps_manifest_order(self):
+        snap = Snapshot([record(aliases=["Alpha %02d" % i for i in range(9)])])
+        self.deploy(snap)
+        barrier = threading.Barrier(reader.INDEX_WORKERS, timeout=5)
+        original = reader.read_index
+
+        def overlap(shard, *args):
+            if shard["url"].endswith(tuple("/%04d.json" % i for i in range(reader.INDEX_WORKERS))):
+                barrier.wait()
+            return original(shard, *args)
+
+        with mock.patch.object(reader, "read_index", side_effect=overlap):
+            result = self.search("alpha", mode="partial")
+        terms = result["matches"][0]["matchedTerms"]
+        self.assertEqual([term["key"] for term in terms], [s["firstKey"] for s in snap.index_descriptors])
+
+    def test_record_metadata_preserved_but_never_indexed(self):
+        fields = dict(primaryCategory="primary", tags=["tag2", "tag1"],
+                      relations=["relation"], eventTitle="event")
+        item = dict(record(), **fields)
+        self.deploy(Snapshot([item]))
+        self.assertEqual(self.search()["matches"][0]["record"], item)
+        for query in ("primary", "tag2", "relation", "event"):
+            self.assertEqual(self.search(query, mode="partial")["totalMatches"], 0)
+        for field, value in fields.items():
+            invalid = ([1], [""], ["same", "same"], "wrong") if isinstance(value, list) else (1, "")
+            for bad in invalid:
+                with self.subTest(field=field, value=bad):
+                    self.server.requests.clear()
+                    self.assert_unavailable(Snapshot([dict(item, **{field: bad})]))
+
+    def test_cache_hit_cannot_override_current_descriptor_size(self):
+        cache = self.cache_dir()
+        snap = Snapshot([record()])
+        self.deploy(snap)
+        self.search(cache_dir=cache)
+        snap.manifest["indexes"][0]["bytes"] += 1
+        self.deploy(snap)
+        self.server.requests.clear()
+        with self.assertRaises(reader.ReaderError):
+            self.search(cache_dir=cache)
+        self.assertEqual(self.server.requests.count("/project/manifest.json"), 2)
+        self.assertEqual(self.server.requests.count(snap.prefix + "index/0000.json"), 2)
 
     def test_exact_reads_one_shard_and_preserves_every_original_field(self):
         items = [record(), record("beta", "Beta", ["Alpha partner"])]
@@ -451,8 +590,10 @@ class ReaderTests(unittest.TestCase):
         snapshot.routes[moved] = snapshot.routes[original]
         snapshot.routes[original] = (302, {"Location": moved}, b"")
         self.deploy(snapshot)
-        self.assertEqual(self.search()["totalMatches"], 1)
-        self.assertIn(moved, self.server.requests)
+        cache = self.cache_dir()
+        for _ in range(2):
+            self.assertEqual(self.search(cache_dir=cache)["totalMatches"], 1)
+        self.assertEqual(self.server.requests.count(moved), 2)
 
     def test_safe_manifest_redirect_and_its_relative_artifact_urls(self):
         snapshot = Snapshot([record()])

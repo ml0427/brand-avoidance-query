@@ -19,6 +19,8 @@ description: Route brand-avoidance project tasks into discovery, source-record e
 
 ## Sequencing
 
+- 既有資料盤點先用 `npm run reviews` 列出期限與缺來源，按 `docs/record-authoring.md` 區分本體、事件、關聯，分類及待核結果不是風險證據。
+
 - 「每天查」「主動查」「找看看」或廣泛類別先做探索。探索結果及建議分級不是入庫授權；等使用者接受明確候選後才轉編輯。
 - 「加入避雷」等明確指令與持續入庫情境，依 AGENTS 的最小範圍及重大人物指控例外處理，不另重複確認。
 - 編輯後一定轉完整驗證；不能只憑來源可讀或單一查詢成功宣稱完成。

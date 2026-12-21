@@ -291,8 +291,17 @@ test("silver-rabbit spelling and spacing variants produce one canonical row", ()
   const group = follow(files, ROOT, "銀");
   assert.equal(links(files, group).filter((link) => link.target === "records/silver-rabbit.html").length, 1);
   assert.equal(follow(files, group, name), "records/silver-rabbit.html");
+  assert(!content(files, group).includes("咖喱"));
   assertAllRows(files, entries);
   assert.deepEqual([...files], [...build([...entries].reverse())]);
+});
+
+test("browser readers see a hidden handle without creating a second row", () => {
+  const entries = [entry("cheap", "person", "Cheap"), entry("@cheapaoe", "person", "Cheap", "identifiers", "@cheapaoe")];
+  const files = build(entries);
+  const page = follow(files, ROOT, "C");
+  assert(content(files, page).includes("〔@cheapaoe〕"));
+  assert.equal(links(files, page).filter((link) => link.target === "records/person.html").length, 1);
 });
 
 test("separate branches, SKUs and same-name people are never merged by display name", () => {

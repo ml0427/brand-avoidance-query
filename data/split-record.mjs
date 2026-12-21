@@ -8,6 +8,21 @@ export function splitRecord(group, members) {
   if (!group?.id || !Array.isArray(members) || members.length < 2) {
     throw new TypeError("A split needs a source group and at least two explicit members");
   }
+  const { memberCategories = [], ...shared } = group;
+  // Local to this group. Never resolve ambiguous names or mask an explicit member field.
+  const assignments = new Map();
+  for (const [categories, names] of memberCategories) {
+    if (!Array.isArray(categories) || !categories.length || !Array.isArray(names) || !names.length) {
+      throw new Error(`Invalid memberCategories: ${group.id}`);
+    }
+    for (const name of names) {
+      const matches = members.filter((member) => member?.name === name);
+      if (matches.length !== 1 || assignments.has(name) || own(matches[0], "categories")) {
+        throw new Error(`Unknown, ambiguous or overridden member category: ${group.id}: ${name}`);
+      }
+      assignments.set(name, categories);
+    }
+  }
   const ids = new Set();
   return members.map((member) => {
     if (!member || typeof member.name !== "string" || !member.name.trim() ||
@@ -24,12 +39,17 @@ export function splitRecord(group, members) {
     const id = member.id ?? `${group.id}-${suffix}`;
     if (ids.has(id)) throw new Error(`Duplicate split member ID: ${id}`);
     ids.add(id);
+    const categories = member.categories ?? assignments.get(member.name) ?? group.categories;
+    if (assignments.size && !categories?.length) throw new Error(`Missing member categories: ${id}`);
     return record({
-      ...group,
+      ...shared,
       ...member,
+      categories,
       id,
       aliases: member.aliases ?? [],
       identifiers: member.identifiers ?? [],
+      relations: member.relations,
+      eventTitle: member.eventTitle,
       aiNotes: `由群組「${group.name}」（${group.id}）拆成獨立對象；共用來源不代表其他成員的言論、行為或責任適用本對象。${own(member, "aiNotes") ? member.aiNotes : group.aiNotes ?? ""}`,
     });
   });

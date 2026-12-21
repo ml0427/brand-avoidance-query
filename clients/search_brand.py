@@ -10,12 +10,19 @@ import math
 import os
 import posixpath
 import re
+import stat
 import sys
+import tempfile
+import threading
 import time
 import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from itertools import chain
+from pathlib import Path
 
 
 DEFAULT_MANIFEST_URL = "https://ml0427.github.io/brand-avoidance-query/manifest.json"
@@ -24,6 +31,9 @@ MAX_MANIFEST_BYTES = 1024 * 1024
 MAX_INDEX_BYTES = 65536
 MAX_RECORD_BYTES = 4 * 1024 * 1024
 MAX_DESCRIPTOR_BYTES = 128 * 1024 * 1024
+MAX_CACHE_BYTES = 32 * 1024 * 1024
+MAX_CACHE_FILES = 2048
+INDEX_WORKERS = 4
 TAIPEI = dt.timezone(dt.timedelta(hours=8), "Asia/Taipei")
 HASH_PATTERN = re.compile(r"[0-9a-f]{64}\Z")
 # ECMAScript whitespace, including BOM but excluding Python-only whitespace.
@@ -211,7 +221,11 @@ class CheckedRedirect(urllib.request.HTTPRedirectHandler):
         self.check = check
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        self.check(newurl)
+        try:
+            self.check(newurl)
+        except ReaderError:
+            fp.close()
+            raise
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -247,6 +261,9 @@ def fetch_bytes(url, check, maximum):
                 require(length <= maximum, "response size exceeds limit")
             require(declared is None or length == int(declared), "response Content-Length mismatch")
             return b"".join(chunks), response.geturl()
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        raise ReaderError("artifact request failed: " + str(exc)) from exc
     except (OSError, urllib.error.URLError, http.client.HTTPException, ValueError) as exc:
         raise ReaderError("artifact request failed: " + str(exc)) from exc
 
@@ -261,11 +278,116 @@ def descriptor(value, document_url, policy, maximum=MAX_DESCRIPTOR_BYTES):
             "sha256": value["sha256"], "bytes": size}
 
 
-def fetch_document(file, policy, maximum):
+class ArtifactCache:
+    """Private, expendable raw bytes only. Never trust cached metadata or paths."""
+
+    def __init__(self, directory):
+        self.root = Path(directory) / "brand-avoidance-v1"
+        self.lock = threading.Lock()
+        self.written = 0
+        self.files = 0
+
+    def safe_directory(self):
+        info = self.root.lstat()
+        return stat.S_ISDIR(info.st_mode) and not (
+            getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+    def read(self, file):
+        path = self.root / file["sha256"]
+        try:
+            if not self.safe_directory():
+                return None
+            info = path.lstat()
+            if stat.S_ISREG(info.st_mode) and info.st_size == file["bytes"]:
+                with path.open("rb") as stream:
+                    raw = stream.read(file["bytes"] + 1)
+                if len(raw) == file["bytes"] and hashlib.sha256(raw).hexdigest() == file["sha256"]:
+                    return raw
+        except OSError:
+            pass
+        return None
+
+    def write(self, digest, raw):
+        # Bound even a single very large scan before the end-of-query trim.
+        with self.lock:
+            if self.written + len(raw) > MAX_CACHE_BYTES or self.files >= MAX_CACHE_FILES:
+                return
+            self.written += len(raw)
+            self.files += 1
+        temp = None
+        try:
+            self.root.mkdir(mode=0o700, parents=True, exist_ok=True)
+            if not self.safe_directory():
+                return
+            with tempfile.NamedTemporaryFile(dir=self.root, delete=False) as stream:
+                temp = Path(stream.name)
+                stream.write(raw)
+            os.replace(temp, self.root / digest)
+        except OSError:
+            if temp is not None:
+                try:
+                    temp.unlink()
+                except OSError:
+                    pass
+
+    def trim(self):
+        if not self.files:
+            return
+        try:
+            if not self.safe_directory():
+                return
+            entries = []
+            for path in self.root.iterdir():
+                if HASH_PATTERN.fullmatch(path.name):
+                    try:
+                        info = path.lstat()
+                    except OSError:
+                        continue
+                    if stat.S_ISREG(info.st_mode):
+                        entries.append((info.st_mtime_ns, path, info.st_size))
+            total = 0
+            for index, (_, path, size) in enumerate(sorted(entries, reverse=True)):
+                if index >= MAX_CACHE_FILES or total + size > MAX_CACHE_BYTES:
+                    try:
+                        path.unlink(missing_ok=True)
+                    except OSError:
+                        total += size
+                else:
+                    total += size
+        except OSError:
+            pass
+
+
+def artifact_cache(manifest_url, cache_dir, no_cache):
+    if no_cache:
+        return None
+    if cache_dir is None:
+        if manifest_url != DEFAULT_MANIFEST_URL:
+            return None
+        cache_dir = os.environ.get("LOCALAPPDATA" if os.name == "nt" else "XDG_CACHE_HOME")
+        if not cache_dir or not os.path.isabs(cache_dir):
+            try:
+                cache_dir = Path.home() / ".cache"
+            except (RuntimeError, OSError):
+                return None
+    return ArtifactCache(cache_dir)
+
+
+def fetch_document(file, policy, maximum, cache=None):
+    policy.check(file["url"])
+    require(file["bytes"] <= maximum, "descriptor exceeds size limit")
+    if cache is not None:
+        raw = cache.read(file)
+        if raw is not None:
+            return parse_json(raw), file["url"]
     raw, final_url = fetch_bytes(file["url"], policy.check, min(file["bytes"], maximum))
     require(len(raw) == file["bytes"], "artifact byte count mismatch")
     require(hashlib.sha256(raw).hexdigest() == file["sha256"], "artifact SHA-256 mismatch")
-    return parse_json(raw), final_url
+    document = parse_json(raw)
+    # Redirect targets can change the base for relative links.
+    if cache is not None and final_url == file["url"]:
+        cache.write(file["sha256"], raw)
+    return document, final_url
 
 
 def read_manifest(manifest_url):
@@ -321,8 +443,8 @@ def read_manifest(manifest_url):
     return manifest, shards, record_base, policy
 
 
-def read_index(shard, policy, record_base):
-    document, document_url = fetch_document(shard, policy, MAX_INDEX_BYTES)
+def read_index(shard, policy, record_base, cache=None):
+    document, document_url = fetch_document(shard, policy, MAX_INDEX_BYTES, cache)
     version(document, "index")
     entries = document.get("entries")
     require(isinstance(entries, list) and len(entries) == shard["entryCount"], "index entryCount mismatch")
@@ -369,9 +491,15 @@ def validate_record(record, expected_id):
     require(re.fullmatch(r"[a-z0-9][a-z0-9._-]*", record["id"]), "invalid record ID")
     for field in ("categories", "avoidReasons"):
         string_array(record.get(field), "record." + field)
-    for field in ("aliases", "identifiers"):
+    for field in ("aliases", "identifiers", "tags", "relations"):
         if field in record:
             string_array(record[field], "record." + field)
+            if field in ("tags", "relations"):
+                require(all(record[field]) and len(set(record[field])) == len(record[field]),
+                        "record." + field + " must contain unique nonempty strings")
+    for field in ("primaryCategory", "eventTitle"):
+        if field in record:
+            text_value(record[field], "record." + field)
     require(record["confidence"] in ("high", "medium", "low"), "invalid confidence")
     require(record["status"] in ("personal", "watchlist", "confirmed"), "invalid status")
     for field in ("lastReviewed", "temporaryUntil", "reviewAfter"):
@@ -422,19 +550,38 @@ def resolve_source_links(document, record_url, policy):
     return result
 
 
-def query_attempt(query, mode, manifest_url, limit, evaluation):
+def read_indexes(shards, policy, record_base, cache):
+    if len(shards) <= 1:
+        for shard in shards:
+            yield read_index(shard, policy, record_base, cache)
+        return
+    # Keep only one window in flight and merge in manifest order.
+    with ThreadPoolExecutor(max_workers=INDEX_WORKERS) as pool:
+        pending = []
+        for shard in shards:
+            pending.append(pool.submit(read_index, shard, policy, record_base, cache))
+            if len(pending) == INDEX_WORKERS:
+                yield pending.pop(0).result()
+        for future in pending:
+            yield future.result()
+
+
+def query_attempt(query, mode, manifest_url, limit, evaluation, cache=None):
     manifest, shards, record_base, policy = read_manifest(manifest_url)
     key = normalize(query)
     key_bytes = key.encode("utf-8")
     candidates = {}
     metadata = {}
-    for shard in shards:
-        if mode == "exact" and not (shard["firstKey"].encode("utf-8") <= key_bytes
-                                     <= shard["lastKey"].encode("utf-8")):
-            continue
-        for entry in read_index(shard, policy, record_base):
+    named = set()
+    if mode == "exact":
+        shards = [s for s in shards if s["firstKey"].encode("utf-8") <= key_bytes
+                  <= s["lastKey"].encode("utf-8")]
+    with closing(read_indexes(shards, policy, record_base, cache)) as indexes:
+        for entry in chain.from_iterable(indexes):
             for match in entry["matches"]:
                 record_id = match["recordId"]
+                if match["field"] == "name":
+                    named.add(record_id)
                 identity = (match["name"], match["record"], match["page"])
                 require(record_id not in metadata or metadata[record_id] == identity,
                         "conflicting descriptors/name for one recordId")
@@ -448,11 +595,13 @@ def query_attempt(query, mode, manifest_url, limit, evaluation):
                 if term not in terms:
                     terms.append(term)
     total = len(candidates)
-    require(total <= manifest["recordCount"], "matched record count exceeds recordCount")
+    require(len(metadata) <= manifest["recordCount"], "indexed record count exceeds recordCount")
+    if mode == "partial":
+        require(len(named) == manifest["recordCount"], "incomplete index name coverage")
     matches = []
     for record_id in sorted(candidates, key=lambda value: value.encode("utf-8"))[:limit]:
         name, file, _page = metadata[record_id]
-        document, record_url = fetch_document(file, policy, MAX_RECORD_BYTES)
+        document, record_url = fetch_document(file, policy, MAX_RECORD_BYTES, cache)
         version(document, "record envelope")
         record = document.get("record")
         validate_record(record, record_id)
@@ -480,19 +629,25 @@ def query_attempt(query, mode, manifest_url, limit, evaluation):
             "matches": matches, "note": note}
 
 
-def search(query, mode="exact", manifest_url=None, limit=20, evaluation_date=None):
+def search(query, mode="exact", manifest_url=None, limit=20, evaluation_date=None, *,
+           cache_dir=None, no_cache=False):
     text_value(query, "query")
     require(bool(normalize(query)), "query must not be blank")
     require(mode in ("exact", "partial"), "mode must be exact or partial")
     integer(limit, "limit", 1)
     evaluation = calendar_date(evaluation_date) if evaluation_date is not None else taipei_today()
     manifest_url = manifest_url or os.environ.get("BRAND_AVOIDANCE_MANIFEST_URL", DEFAULT_MANIFEST_URL)
+    cache = artifact_cache(manifest_url, cache_dir, no_cache)
     for attempt in range(2):
         try:
-            return query_attempt(query, mode, manifest_url, limit, evaluation)
+            return query_attempt(query, mode, manifest_url, limit, evaluation, cache)
         except (ReaderError, ValueError, UnicodeError, RecursionError) as exc:
             if attempt == 1:
                 raise ReaderError("query unavailable after two complete attempts: " + str(exc)) from exc
+        finally:
+            if cache is not None:
+                cache.trim()
+        cache = None  # Retry from a fresh manifest without reusing any local artifacts.
 
 
 class JSONArgumentParser(argparse.ArgumentParser):
@@ -512,10 +667,13 @@ def main(argv=None):
     parser.add_argument("--manifest-url", default=os.environ.get("BRAND_AVOIDANCE_MANIFEST_URL",
                                                                  DEFAULT_MANIFEST_URL))
     parser.add_argument("--limit", type=positive_limit, default=20)
+    parser.add_argument("--cache-dir", help="Cache parent directory; opts custom sites into caching.")
+    parser.add_argument("--no-cache", action="store_true", help="Disable all disk cache access.")
     parser.add_argument("--evaluation-date", help="Asia/Taipei calendar date, YYYY-MM-DD.")
     try:
         args = parser.parse_args(argv)
-        result = search(args.query, args.mode, args.manifest_url, args.limit, args.evaluation_date)
+        result = search(args.query, args.mode, args.manifest_url, args.limit, args.evaluation_date,
+                        cache_dir=args.cache_dir, no_cache=args.no_cache)
     except (ReaderError, ValueError, UnicodeError) as exc:
         print(json.dumps({"schemaVersion": 1, "error": {"message": str(exc)}}, ensure_ascii=True))
         return 2

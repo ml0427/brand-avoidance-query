@@ -5,6 +5,7 @@
   "engines": { "node": ">=24 <25" },
   "scripts": {
     "validate": "node scripts/validate-brand-records.mjs",
+    "reviews": "node scripts/review-queue.mjs",
     "build": "node scripts/build-ai-site.mjs",
     "validate:site": "node scripts/validate-ai-site.mjs",
     "test": "node --test",

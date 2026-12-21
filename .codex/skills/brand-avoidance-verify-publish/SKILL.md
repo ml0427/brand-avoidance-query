@@ -33,6 +33,8 @@ compileRecords 是來源 validator 與 builder 的共用入口；_site 僅為產
 
 ## Targeted Matching And Evidence Review
 
+核對每個新來源檔均登錄、編譯後 ID 與預期一致，沒有來源或分類被覆寫。CLI 查詢矩陣以 exact 為準。另核對 primaryCategory、tags、司法／政黨導覽差異、eventTitle、relations 和 `npm run reviews` 到期／缺來源；對比完整來源，不能為清零待核而延後日期。實測 reader 建議用本地站及隔離快取，核對冷、熱結果相同，切勿以快取代替取得 manifest。
+
 完整 gate 之外，對本次 recordId 補充明確查詢矩陣：
 
 ```powershell
