@@ -19,6 +19,26 @@ import { splitRecord } from "../split-record.mjs";
 
 export const records = [
   record({
+    id: "daai-detective-personal-20261225",
+    name: "大愛徵信有限公司",
+    aliases: ["大愛徵信", "大愛徵信社"],
+    identifiers: [],
+    country: "台灣",
+    categories: ["公司／品牌", "徵信服務"],
+    eventTitle: "沈伯洋住處遭跟監案",
+    avoidReasons: ["個人避開大愛徵信有限公司及其品牌，未另述具體理由"],
+    status: "personal",
+    confidence: "medium",
+    summary: "個人避開範圍為大愛徵信有限公司及其品牌「大愛徵信社」。另據公視引述檢方調查，跟監沈伯洋的委託轉包給大愛徵信後，謝乙辰指派員工執行。報導所述起訴對象為個人。",
+    sources: [
+      source("大愛徵信社－關於大愛徵信社", "https://www.daai007.com/about", "查核日 2026-12-25", "官網列公司名稱為大愛徵信有限公司，並列謝乙辰為董事長。僅用於核對招牌、品牌及報導所指身分，不是對案情的自述。"),
+      source("公視新聞網吳思嬋－24小時拍攝監控沈伯洋家門 北檢起訴4徵信業者", "https://news.pts.org.tw/article/830282", "2026-10-07", "報導引述檢方調查，指案件轉包給大愛徵信，由謝乙辰指派員工跟監；另述拍攝住處出入口的情節。"),
+      source("中央社李念庭－徵信業者涉收香港人士報酬跟監沈伯洋 主嫌否認跟拍沈妻女", "https://www.cna.com.tw/news/asoc/202611170225.aspx", "2026-11-17", "庭訊報導稱謝乙辰等三人坦承犯罪，另名被告對監控天數與家屬影像傳送有異議。報導以大愛國際徵信公司等名稱描述謝乙辰的身分，不作法人同一性的證明。"),
+    ],
+    aiNotes: "只收截圖招牌及官網對應的大愛徵信有限公司與品牌。案件關聯依公視具名報導及官網所列董事長交叉核對，不以社群留言認定事實。報導所述起訴與庭訊對象是自然人，不據此認定法人遭起訴或定罪，亦不推定其他案件或全體員工有相同行為。",
+    lastReviewed: "2026-12-25",
+  }),
+  record({
     id: "tn-flower-tainan-florist-personal-20261019",
     name: "TN flower 臺南花藝花植美學",
     aliases: ["TN flower", "tainan_florist"],
