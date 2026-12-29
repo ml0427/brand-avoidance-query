@@ -162,6 +162,23 @@ const agenciaTaiwanName = source(
 
 export const records = [
   record({
+    id: "shi-xiu-hua-udn-personal-20261229",
+    name: "石秀華",
+    aliases: [],
+    identifiers: [],
+    country: "台灣",
+    categories: ["人物", "記者"],
+    avoidReasons: ["使用者指定個人避開這篇報導的署名記者"],
+    status: "personal",
+    confidence: "high",
+    summary: "個人避開《聯合報》記者石秀華。該記者署名的高雄林園車禍報導在標題及首段提到這是市長賴瑞隆上任後的首起死亡車禍，文中也說肇因與責任尚待釐清。",
+    sources: [
+      source("聯合報－賴瑞隆上任後高雄傳首起死亡車禍 2騎士相撞1男跌入水溝涵洞死亡", "https://udn.com/news/story/7320/9966848", "2026-12-28", "18:09 高雄即時報導署名記者石秀華。標題與首段以市長上任為時間點，末段談新市府的道安治理；未認定市長上任是事故原因。"),
+    ],
+    lastReviewed: "2026-12-29",
+    aiNotes: "僅限該篇署名記者，不含整家媒體、轉貼者或報導中人物。署名不能證明由誰決定標題，不推論記者動機。",
+  }),
+  record({
     id: "hsu-yung-ming-personal-20261226",
     name: "徐永明",
     aliases: [],
