@@ -162,6 +162,42 @@ const agenciaTaiwanName = source(
 
 export const records = [
   record({
+    id: "hsu-chia-jui-boai-personal-20270101",
+    name: "許家睿",
+    aliases: [],
+    identifiers: [],
+    country: "台灣",
+    categories: ["人物", "里長"],
+    avoidReasons: ["車禍後唾液快篩呈安非他命類陽性，已達個人避開門檻"],
+    status: "personal",
+    confidence: "high",
+    summary: "基隆市仁愛區博愛里長許家睿於 2026 年 12 月 31 日開車擦撞小貨車後，警方的唾液快篩呈安非他命類陽性。個人據此避開，不代表毒駕已獲法院認定。",
+    sources: [
+      source("聯合報｜游明煌報導基隆博愛里長車禍後的快篩及檢方處理", "https://udn.com/news/story/7328/9974884", "2027-01-01", "報導具名指出許家睿的職務及警方快篩結果。基隆地檢署主任檢察官陳柏文說明，許通過警方測試觀察，當時難認有不能安全駕駛的情形，檢方諭知以 6 萬元交保。"),
+    ],
+    lastReviewed: "2027-01-01",
+    aiNotes: "僅指本案博愛里長。信心指身分與快篩結果的報導依據，不把快篩當成確認檢驗，也不據此推定肇事原因或有罪。",
+  }),
+  record({
+    id: "tu-tzu-chen-personal-20270101",
+    name: "杜紫宸",
+    aliases: [],
+    identifiers: [],
+    country: "台灣",
+    categories: ["人物", "產業研究者"],
+    avoidReasons: ["不認同他對開放陸資入股與台灣 IC 產業存續的判斷"],
+    status: "personal",
+    confidence: "high",
+    summary: "杜紫宸在 2016 年談台灣 IC 設計業的人才流失風險時，警告若不開放陸資入股，台灣 IC 產業恐在 2025 年消失。個人不認同這項預測，選擇避開他。",
+    sources: [
+      source("工商時報｜杜紫宸：若禁陸資入股 台IC業 2025年恐消失", "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=ed7747695aed4fdc8667a663ca8a6104", "2016-06-08", "工研院 IEK 產業情報網收錄黃欣的報導。時任工研院知識經濟與競爭力研究中心主任杜紫宸於 6 月 7 日以聯發科爭取中國 5G 市場為例，談及陸資入股、人才外流和 IC 設計業前景。"),
+      source("台灣半導體產業協會｜TSIA 2025Q4 及全年 IC 產業動態觀察與展望暨專題研討會", "https://www.tsia.org.tw/api/DownloadPage?pageID=880#page=13", "2027-01-01", "日期為查閱日。會務報導引述工研院產科國際所統計，2025 年第四季台灣 IC 設計業產值為新台幣 3,540 億元，年增 6.1%。"),
+      source("新頭殼｜林家豪報導杜紫宸回應十年前的預測", "https://newtalk.tw/news/view/2026-01-02/1012787", "2026-01-02", "報導轉述杜紫宸承認預測未實現，但認為產業風險只是延後顯現。"),
+    ],
+    lastReviewed: "2027-01-01",
+    aiNotes: "僅指報導中的發言人。保留預測的前提，不把對 IC 設計業的憂慮改寫成台積電將消失，不由產值反推政策因果或個人動機。",
+  }),
+  record({
     id: "shi-xiu-hua-udn-personal-20261229",
     name: "石秀華",
     aliases: [],
